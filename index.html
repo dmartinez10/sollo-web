@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sollomy: Japanese government support, made clear</title>
+  <meta name="description" content="Sollomy helps you find and understand Japanese government support programs. Pension, housing, job loss, and more. Available on iOS and Android." />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Sollomy: Japanese government support, made clear" />
+  <meta property="og:description" content="Pension, housing, job loss, and more. Find official Japanese government support programs in your language." />
+  <meta property="og:site_name" content="Sollomy" />
+
+  <!-- Set lang before render to avoid flash -->
+  <script>
+    (function() {
+      const LANGS = ['en', 'ja', 'zh', 'vi', 'ko', 'es', 'pt'];
+      const HTML_LANG = { en: 'en', ja: 'ja', zh: 'zh', vi: 'vi', ko: 'ko', es: 'es', pt: 'pt' };
+      const preferred = navigator.languages || [navigator.language];
+      let matched = 'en';
+      for (const loc of preferred) {
+        const code = loc.split('-')[0].toLowerCase();
+        if (LANGS.includes(code)) { matched = code; break; }
+      }
+      document.documentElement.lang = HTML_LANG[matched] || matched;
+      document.documentElement.dataset.lang = matched;
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    :root {
+      --bg:         #F4EFE3;
+      --surface:    #FFFFFF;
+      --surface2:   #E5EAD7;
+      --primary:    #5C6E48;
+      --text:       #232B26;
+      --text-muted: #5E6657;
+      --text-light: #8A8F7E;
+      --border:     #E6DDC9;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Header ── */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 40px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .wordmark {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      font-size: 22px;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    /* ── Language select ── */
+    .lang-select-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .lang-select-wrap svg {
+      position: absolute;
+      left: 10px;
+      pointer-events: none;
+      color: var(--text-muted);
+    }
+
+    .lang-select {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 9px 14px 9px 32px;
+      line-height: 1.6;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .lang-select:hover,
+    .lang-select:focus {
+      border-color: var(--primary);
+    }
+
+    /* ── Hero ── */
+    main {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      max-width: 520px;
+      width: 100%;
+      gap: 0;
+    }
+
+    .hero-tagline {
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+      margin-bottom: 20px;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 36px;
+    }
+
+    /* ── Store buttons ── */
+    .store-row {
+      display: flex;
+      flex-direction: row;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .store-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--text);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 14px 22px;
+      border-radius: 16px;
+      transition: opacity 0.15s, transform 0.15s;
+    }
+
+    .store-btn:hover {
+      opacity: 0.82;
+      transform: translateY(-2px);
+    }
+
+    .store-btn svg { flex-shrink: 0; }
+
+    .store-btn-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .store-btn-sub {
+      font-size: 10px;
+      font-weight: 500;
+      opacity: 0.65;
+      letter-spacing: 0.03em;
+    }
+
+    .store-btn-name {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 14px 40px;
+      flex-shrink: 0;
+      font-size: 12px;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    /* ── i18n ── */
+    [data-lang] { display: none; }
+    [data-lang].active { display: contents; }
+
+    /* ── Responsive ── */
+    @media (max-width: 720px) {
+      header { padding: 12px 20px; }
+      main { padding: 32px 24px; }
+      .hero { align-items: center; text-align: center; }
+      .store-row { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <a href="/" class="logo" aria-label="Sollomy">
+      <span class="wordmark">sollo</span>
+    </a>
+
+    <div class="lang-select-wrap">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/>
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+      </svg>
+      <select class="lang-select" onchange="setLang(this.value)" aria-label="Language">
+        <option value="en">English</option>
+        <option value="ja">日本語</option>
+        <option value="zh">中文</option>
+        <option value="vi">Tiếng Việt</option>
+        <option value="ko">한국어</option>
+        <option value="es">Español</option>
+        <option value="pt">Português</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <div class="hero">
+      <h1 class="hero-tagline">
+        <span data-lang="en">Japan has a lot of support programs. Finding them is the hard part.</span>
+        <span data-lang="ja">日本には多くの支援制度があります。見つけることが難しいだけで。</span>
+        <span data-lang="zh">日本有很多支援制度。找到它们才是难点。</span>
+        <span data-lang="vi">Nhật Bản có rất nhiều chương trình hỗ trợ. Tìm kiếm chúng mới là phần khó.</span>
+        <span data-lang="ko">일본에는 지원 제도가 많습니다. 찾는 것이 어려울 뿐입니다.</span>
+        <span data-lang="es">Japón tiene muchos programas de apoyo. Encontrarlos es lo difícil.</span>
+        <span data-lang="pt">O Japão tem muitos programas de apoio. Encontrá-los é a parte difícil.</span>
+      </h1>
+
+      <p class="hero-sub">
+        <span data-lang="en">Pension, housing, losing your job. Sollomy pulls directly from official government sources so you can see what's out there and whether it applies to you.</span>
+        <span data-lang="ja">年金、住宅、失業など、Sollomyは公式の行政情報をもとに、あなたに関係する支援を探せます。</span>
+        <span data-lang="zh">年金、住房、失业。Sollomy 直接来自官方政府信息来源，帮助您了解有哪些支援，以及是否适用于您。</span>
+        <span data-lang="vi">Lương hưu, nhà ở, mất việc làm. Sollomy lấy thông tin trực tiếp từ các nguồn chính thức của chính phủ để bạn biết có những hỗ trợ nào và liệu chúng có áp dụng cho bạn không.</span>
+        <span data-lang="ko">연금, 주거, 실직. Sollomy는 공식 정부 출처에서 직접 정보를 가져와 어떤 지원이 있는지, 나에게 해당되는지 확인할 수 있습니다.</span>
+        <span data-lang="es">Pensión, vivienda, pérdida de empleo. Sollomy extrae información directamente de fuentes oficiales del gobierno para que puedas ver qué hay disponible y si aplica a tu situación.</span>
+        <span data-lang="pt">Pensão, moradia, perda de emprego. O Sollomy busca diretamente nas fontes oficiais do governo para que você veja o que está disponível e se se aplica a você.</span>
+      </p>
+
+      <div class="store-row">
+        <a href="#" class="store-btn" aria-label="Download on the App Store">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+          </svg>
+          <div class="store-btn-text">
+            <span class="store-btn-sub">
+              <span data-lang="en">Download on the</span>
+              <span data-lang="ja">App Storeで</span>
+              <span data-lang="zh">下载于</span>
+              <span data-lang="vi">Tải trên</span>
+              <span data-lang="ko">다운로드</span>
+              <span data-lang="es">Disponible en</span>
+              <span data-lang="pt">Disponível na</span>
+            </span>
+            <span class="store-btn-name">App Store</span>
+          </div>
+        </a>
+
+        <a href="#" class="store-btn" aria-label="Get it on Google Play">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.36.6 1.24 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8z"/>
+          </svg>
+          <div class="store-btn-text">
+            <span class="store-btn-sub">
+              <span data-lang="en">Get it on</span>
+              <span data-lang="ja">Google Playで</span>
+              <span data-lang="zh">下载于</span>
+              <span data-lang="vi">Tải trên</span>
+              <span data-lang="ko">다운로드</span>
+              <span data-lang="es">Disponible en</span>
+              <span data-lang="pt">Disponível no</span>
+            </span>
+            <span class="store-btn-name">Google Play</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2026 Sollomy
+  </footer>
+
+  <script>
+    const LANGS = ['en', 'ja', 'zh', 'vi', 'ko', 'es', 'pt'];
+    const HTML_LANG = { en: 'en', ja: 'ja', zh: 'zh', vi: 'vi', ko: 'ko', es: 'es', pt: 'pt' };
+
+    function setLang(lang) {
+      document.querySelectorAll('[data-lang]').forEach(el => {
+        el.classList.toggle('active', el.dataset.lang === lang);
+      });
+      document.documentElement.lang = HTML_LANG[lang] || lang;
+      const sel = document.querySelector('.lang-select');
+      if (sel) sel.value = lang;
+    }
+
+    // Pick up the lang already set in <head> and initialise the UI
+    const initialLang = document.documentElement.dataset.lang || 'en';
+    setLang(initialLang);
+  </script>
+
+</body>
+</html>
