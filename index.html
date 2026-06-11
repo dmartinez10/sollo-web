@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Complete and submit the Sollo online form."
+    />
+    <title>Sollo | Online Form</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --background: #f4f1ea;
+        --surface: #ffffff;
+        --text: #1d2825;
+        --muted: #60706b;
+        --accent: #176b5b;
+        --accent-dark: #105044;
+        --border: #d9e0dc;
+        --shadow: 0 24px 70px rgba(27, 55, 48, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(circle at 8% 5%, rgba(225, 184, 112, 0.22), transparent 25rem),
+          linear-gradient(180deg, #f8f6f0 0%, var(--background) 100%);
+        color: var(--text);
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+      }
+
+      .page-shell {
+        width: min(100% - 32px, 920px);
+        margin-inline: auto;
+        padding: 64px 0;
+      }
+
+      .hero {
+        display: grid;
+        gap: 18px;
+        margin-bottom: 34px;
+        text-align: center;
+      }
+
+      .eyebrow {
+        margin: 0;
+        color: var(--accent);
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2.5rem, 7vw, 4.75rem);
+        font-weight: 500;
+        letter-spacing: -0.045em;
+        line-height: 0.98;
+      }
+
+      .intro {
+        max-width: 620px;
+        margin: 0 auto;
+        color: var(--muted);
+        font-size: clamp(1rem, 2vw, 1.16rem);
+        line-height: 1.7;
+      }
+
+      .form-card {
+        overflow: hidden;
+        border: 1px solid rgba(217, 224, 220, 0.85);
+        border-radius: 28px;
+        background: var(--surface);
+        box-shadow: var(--shadow);
+      }
+
+      .form-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 18px 24px;
+        border-bottom: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.94);
+      }
+
+      .status {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .status-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #26a269;
+        box-shadow: 0 0 0 4px rgba(38, 162, 105, 0.13);
+      }
+
+      .open-link {
+        color: var(--accent);
+        font-size: 0.9rem;
+        font-weight: 750;
+        text-decoration: none;
+      }
+
+      .open-link:hover,
+      .open-link:focus-visible {
+        color: var(--accent-dark);
+        text-decoration: underline;
+      }
+
+      .form-frame {
+        display: block;
+        width: 100%;
+        height: 3829px;
+        border: 0;
+        background: #ffffff;
+      }
+
+      .privacy-note {
+        margin: 22px auto 0;
+        color: var(--muted);
+        font-size: 0.82rem;
+        line-height: 1.5;
+        text-align: center;
+      }
+
+      @media (max-width: 640px) {
+        .page-shell {
+          width: min(100% - 20px, 920px);
+          padding: 38px 0;
+        }
+
+        .hero {
+          margin-bottom: 24px;
+        }
+
+        .form-card {
+          border-radius: 18px;
+        }
+
+        .form-toolbar {
+          align-items: flex-start;
+          padding: 15px 16px;
+        }
+
+        .status {
+          align-items: flex-start;
+        }
+
+        .status-dot {
+          margin-top: 5px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="hero">
+        <p class="eyebrow">Sollo</p>
+        <h1>Tell us a little more.</h1>
+        <p class="intro">
+          Complete the form below and submit your responses when you are ready.
+          Required questions are marked inside the form.
+        </p>
+      </header>
+
+      <section class="form-card" aria-label="Sollo online form">
+        <div class="form-toolbar">
+          <span class="status">
+            <span class="status-dot" aria-hidden="true"></span>
+            Secure form hosted by Google
+          </span>
+          <a
+            class="open-link"
+            href="https://docs.google.com/forms/d/e/1FAIpQLSfcbqd2RretraRWktVpZwcwO4d6nrf5Q4KM1a6yx7DdxdbmeA/viewform"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open in new tab
+          </a>
+        </div>
+
+        <iframe
+          class="form-frame"
+          src="https://docs.google.com/forms/d/e/1FAIpQLSfcbqd2RretraRWktVpZwcwO4d6nrf5Q4KM1a6yx7DdxdbmeA/viewform?embedded=true"
+          title="Sollo online form"
+          loading="eager"
+        >
+          Loading form...
+        </iframe>
+      </section>
+
+      <p class="privacy-note">
+        Your responses are submitted directly through Google Forms. If the form
+        does not load, use the "Open in new tab" link above.
+      </p>
+    </main>
+  </body>
+</html>
