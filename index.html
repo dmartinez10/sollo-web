@@ -241,7 +241,15 @@
 
     /* ── i18n ── */
     [data-lang] { display: none; }
-    [data-lang].active { display: contents; }
+    html[data-lang="en"] [data-lang="en"],
+    html[data-lang="ja"] [data-lang="ja"],
+    html[data-lang="zh"] [data-lang="zh"],
+    html[data-lang="vi"] [data-lang="vi"],
+    html[data-lang="ko"] [data-lang="ko"],
+    html[data-lang="es"] [data-lang="es"],
+    html[data-lang="pt"] [data-lang="pt"] {
+      display: inline;
+    }
 
     /* ── Responsive ── */
     @media (max-width: 720px) {
@@ -278,7 +286,7 @@
           <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/>
           <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
         </svg>
-        <select class="lang-select" onchange="setLang(this.value)" aria-label="Language">
+        <select class="lang-select" aria-label="Language">
           <option value="en">English</option>
           <option value="ja">日本語</option>
           <option value="zh">中文</option>
@@ -363,18 +371,39 @@
     const LANGS = ['en', 'ja', 'zh', 'vi', 'ko', 'es', 'pt'];
     const HTML_LANG = { en: 'en', ja: 'ja', zh: 'zh', vi: 'vi', ko: 'ko', es: 'es', pt: 'pt' };
 
-    function setLang(lang) {
-      document.querySelectorAll('[data-lang]').forEach(el => {
-        el.classList.toggle('active', el.dataset.lang === lang);
-      });
-      document.documentElement.lang = HTML_LANG[lang] || lang;
+    function setLang(requestedLang, savePreference = true) {
+      const lang = LANGS.includes(requestedLang) ? requestedLang : 'en';
+      document.documentElement.dataset.lang = lang;
+      document.documentElement.lang = HTML_LANG[lang];
+
       const sel = document.querySelector('.lang-select');
       if (sel) sel.value = lang;
+
+      if (savePreference) {
+        try {
+          localStorage.setItem('sollomy-language', lang);
+        } catch {
+          // Language switching still works when storage is unavailable.
+        }
+      }
     }
 
-    // Pick up the lang already set in <head> and initialise the UI
-    const initialLang = document.documentElement.dataset.lang || 'en';
-    setLang(initialLang);
+    const languageSelect = document.querySelector('.lang-select');
+    languageSelect?.addEventListener('change', event => {
+      setLang(event.target.value);
+    });
+
+    let savedLang;
+    try {
+      savedLang = localStorage.getItem('sollomy-language');
+    } catch {
+      savedLang = null;
+    }
+
+    const initialLang = LANGS.includes(savedLang)
+      ? savedLang
+      : document.documentElement.dataset.lang;
+    setLang(initialLang, false);
   </script>
 
 </body>
