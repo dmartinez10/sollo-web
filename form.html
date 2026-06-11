@@ -312,12 +312,26 @@
     </main>
     <script>
       const LANGS = ['en', 'ja', 'zh', 'vi', 'ko', 'es', 'pt'];
+      const FORM_URLS = {
+        en: 'https://docs.google.com/forms/d/e/1FAIpQLSfcbqd2RretraRWktVpZwcwO4d6nrf5Q4KM1a6yx7DdxdbmeA/viewform',
+        ja: 'https://docs.google.com/forms/d/e/1FAIpQLSfJcIDt2mkOgK2HuRNNqIIUHW7tnLMEEmP8fXnRuIxpghhfIg/viewform',
+        zh: 'https://docs.google.com/forms/d/e/1FAIpQLSeAusSD2mavnp9KlACx9SCavShQjTRodWQ3qeRCJwRvKWKJvQ/viewform',
+        vi: 'https://docs.google.com/forms/d/e/1FAIpQLSfQYMOhck0PIJcPMbWAH-nCZlorXM0D3KrBXqnCCLg7jOMRfA/viewform',
+        ko: 'https://docs.google.com/forms/d/e/1FAIpQLSecUa6QTgE68Hk9My2FHeaWUr6cbfFKkOTtHkrwPwWR8gOZjw/viewform',
+        es: 'https://docs.google.com/forms/d/e/1FAIpQLSeyJh730e2MEC0DQXQarYYbUtpnh3vq2_Z2oGuZgu8kR-m8dg/viewform',
+        pt: 'https://docs.google.com/forms/d/e/1FAIpQLSesbYJ0YuYCzPcHb2huvUmo6QSRP46GJOWjIhoilsJ6LYfrbg/viewform'
+      };
 
       function setLang(requestedLang, savePreference = true) {
         const lang = LANGS.includes(requestedLang) ? requestedLang : 'en';
+        const formUrl = FORM_URLS[lang];
         document.documentElement.dataset.lang = lang;
         document.documentElement.lang = lang;
         document.querySelector('.lang-select').value = lang;
+        document.querySelector('.open-link').href = formUrl;
+        document.querySelector('.form-frame').src = `${formUrl}?embedded=true`;
+        document.querySelector('.form-frame').title =
+          `${document.querySelector(`.lang-select option[value="${lang}"]`).textContent} Sollomy form`;
 
         if (savePreference) {
           try {
