@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -53,8 +53,14 @@
         text-align: center;
       }
 
+      .top-actions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+      }
+
       .back-link {
-        justify-self: center;
         color: var(--accent);
         font-size: 0.88rem;
         font-weight: 750;
@@ -65,6 +71,18 @@
       .back-link:focus-visible {
         color: var(--accent-dark);
         text-decoration: underline;
+      }
+
+      .lang-select {
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--text);
+        padding: 8px 12px;
+        font: inherit;
+        font-size: 0.82rem;
+        font-weight: 700;
+        cursor: pointer;
       }
 
       .eyebrow {
@@ -156,6 +174,20 @@
         text-align: center;
       }
 
+      body [data-lang] {
+        display: none;
+      }
+
+      html[data-lang="en"] body [data-lang="en"],
+      html[data-lang="ja"] body [data-lang="ja"],
+      html[data-lang="zh"] body [data-lang="zh"],
+      html[data-lang="vi"] body [data-lang="vi"],
+      html[data-lang="ko"] body [data-lang="ko"],
+      html[data-lang="es"] body [data-lang="es"],
+      html[data-lang="pt"] body [data-lang="pt"] {
+        display: inline;
+      }
+
       @media (max-width: 640px) {
         .page-shell {
           width: min(100% - 20px, 920px);
@@ -188,12 +220,45 @@
   <body>
     <main class="page-shell">
       <header class="hero">
-        <a class="back-link" href="index.html">Back to Sollomy</a>
+        <div class="top-actions">
+          <a class="back-link" href="index.html">
+            <span data-lang="en">Back to Sollomy</span>
+            <span data-lang="ja">Sollomyに戻る</span>
+            <span data-lang="zh">返回 Sollomy</span>
+            <span data-lang="vi">Quay lại Sollomy</span>
+            <span data-lang="ko">Sollomy로 돌아가기</span>
+            <span data-lang="es">Volver a Sollomy</span>
+            <span data-lang="pt">Voltar ao Sollomy</span>
+          </a>
+
+          <select class="lang-select" aria-label="Language">
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+            <option value="zh">中文</option>
+            <option value="vi">Tiếng Việt</option>
+            <option value="ko">한국어</option>
+            <option value="es">Español</option>
+            <option value="pt">Português</option>
+          </select>
+        </div>
         <p class="eyebrow">Sollomy</p>
-        <h1>Tell us a little more.</h1>
+        <h1>
+          <span data-lang="en">Tell us a little more.</span>
+          <span data-lang="ja">もう少し詳しく教えてください。</span>
+          <span data-lang="zh">请再告诉我们一些信息。</span>
+          <span data-lang="vi">Hãy cho chúng tôi biết thêm một chút.</span>
+          <span data-lang="ko">조금 더 자세히 알려주세요.</span>
+          <span data-lang="es">Cuéntanos un poco más.</span>
+          <span data-lang="pt">Conte-nos um pouco mais.</span>
+        </h1>
         <p class="intro">
-          Complete the form below and submit your responses when you are ready.
-          Required questions are marked inside the form.
+          <span data-lang="en">Complete the form below and submit your responses when you are ready. Required questions are marked inside the form.</span>
+          <span data-lang="ja">以下のフォームに入力し、準備ができたら回答を送信してください。必須項目はフォーム内に表示されています。</span>
+          <span data-lang="zh">请填写下方表单，准备好后提交回答。必填问题已在表单中标出。</span>
+          <span data-lang="vi">Hãy hoàn thành biểu mẫu bên dưới và gửi câu trả lời khi bạn sẵn sàng. Các câu hỏi bắt buộc được đánh dấu trong biểu mẫu.</span>
+          <span data-lang="ko">아래 양식을 작성하고 준비가 되면 답변을 제출해 주세요. 필수 질문은 양식 안에 표시되어 있습니다.</span>
+          <span data-lang="es">Completa el formulario y envía tus respuestas cuando estés listo. Las preguntas obligatorias están marcadas en el formulario.</span>
+          <span data-lang="pt">Preencha o formulário abaixo e envie suas respostas quando estiver pronto. As perguntas obrigatórias estão marcadas no formulário.</span>
         </p>
       </header>
 
@@ -201,7 +266,13 @@
         <div class="form-toolbar">
           <span class="status">
             <span class="status-dot" aria-hidden="true"></span>
-            Secure form hosted by Google
+            <span data-lang="en">Secure form hosted by Google</span>
+            <span data-lang="ja">Googleがホストする安全なフォーム</span>
+            <span data-lang="zh">由 Google 托管的安全表单</span>
+            <span data-lang="vi">Biểu mẫu bảo mật do Google lưu trữ</span>
+            <span data-lang="ko">Google에서 호스팅하는 보안 양식</span>
+            <span data-lang="es">Formulario seguro alojado por Google</span>
+            <span data-lang="pt">Formulário seguro hospedado pelo Google</span>
           </span>
           <a
             class="open-link"
@@ -209,7 +280,13 @@
             target="_blank"
             rel="noopener noreferrer"
           >
-            Open in new tab
+            <span data-lang="en">Open in new tab</span>
+            <span data-lang="ja">新しいタブで開く</span>
+            <span data-lang="zh">在新标签页中打开</span>
+            <span data-lang="vi">Mở trong tab mới</span>
+            <span data-lang="ko">새 탭에서 열기</span>
+            <span data-lang="es">Abrir en una pestaña nueva</span>
+            <span data-lang="pt">Abrir em uma nova aba</span>
           </a>
         </div>
 
@@ -224,9 +301,47 @@
       </section>
 
       <p class="privacy-note">
-        Your responses are submitted directly through Google Forms. If the form
-        does not load, use the "Open in new tab" link above.
+        <span data-lang="en">Your responses are submitted directly through Google Forms. If the form does not load, use the "Open in new tab" link above.</span>
+        <span data-lang="ja">回答はGoogleフォームを通じて直接送信されます。フォームが読み込まれない場合は、上の「新しいタブで開く」を使用してください。</span>
+        <span data-lang="zh">您的回答将直接通过 Google 表单提交。如果表单无法加载，请使用上方的“在新标签页中打开”链接。</span>
+        <span data-lang="vi">Câu trả lời của bạn được gửi trực tiếp qua Google Forms. Nếu biểu mẫu không tải, hãy dùng liên kết "Mở trong tab mới" ở trên.</span>
+        <span data-lang="ko">답변은 Google 설문지를 통해 직접 제출됩니다. 양식이 로드되지 않으면 위의 "새 탭에서 열기" 링크를 사용하세요.</span>
+        <span data-lang="es">Tus respuestas se envían directamente mediante Google Forms. Si el formulario no carga, usa el enlace "Abrir en una pestaña nueva".</span>
+        <span data-lang="pt">Suas respostas são enviadas diretamente pelo Google Forms. Se o formulário não carregar, use o link "Abrir em uma nova aba".</span>
       </p>
     </main>
+    <script>
+      const LANGS = ['en', 'ja', 'zh', 'vi', 'ko', 'es', 'pt'];
+
+      function setLang(requestedLang, savePreference = true) {
+        const lang = LANGS.includes(requestedLang) ? requestedLang : 'en';
+        document.documentElement.dataset.lang = lang;
+        document.documentElement.lang = lang;
+        document.querySelector('.lang-select').value = lang;
+
+        if (savePreference) {
+          try {
+            localStorage.setItem('sollomy-language', lang);
+          } catch {
+            // Language switching still works when storage is unavailable.
+          }
+        }
+      }
+
+      const languageSelect = document.querySelector('.lang-select');
+      languageSelect.addEventListener('change', event => {
+        setLang(event.target.value);
+      });
+
+      let savedLang;
+      try {
+        savedLang = localStorage.getItem('sollomy-language');
+      } catch {
+        savedLang = null;
+      }
+
+      const browserLang = (navigator.language || 'en').split('-')[0].toLowerCase();
+      setLang(LANGS.includes(savedLang) ? savedLang : browserLang, false);
+    </script>
   </body>
 </html>
