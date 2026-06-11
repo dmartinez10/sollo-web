@@ -176,6 +176,16 @@
       gap: 0;
     }
 
+    .hero-logo {
+      align-self: center;
+      width: clamp(150px, 24vw, 230px);
+      max-height: 25vh;
+      object-fit: contain;
+      margin-bottom: 20px;
+      border-radius: 28px;
+      box-shadow: 0 16px 42px rgba(35, 43, 38, 0.14);
+    }
+
     .hero-tagline {
       font-size: clamp(24px, 3vw, 34px);
       font-weight: 700;
@@ -268,6 +278,11 @@
       .header-actions { gap: 6px; }
       .form-link { padding-inline: 12px; }
       .logo-image { width: 40px; height: 40px; }
+      .hero-logo {
+        width: clamp(130px, 42vw, 180px);
+        max-height: 22vh;
+        margin-bottom: 16px;
+      }
     }
   </style>
 </head>
@@ -318,6 +333,13 @@
   <!-- Hero -->
   <main>
     <div class="hero">
+      <img
+        class="hero-logo"
+        src="assets/sollomy-logo.png"
+        alt="Sollomy"
+        width="230"
+        height="204"
+      />
       <h1 class="hero-tagline">
         <span data-lang="en">Japan has a lot of support programs. Finding them is the hard part.</span>
         <span data-lang="ja">日本には多くの支援制度があります。見つけることが難しいだけで。</span>
