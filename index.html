@@ -167,20 +167,21 @@
     main {
       flex: 1;
       min-height: 0;
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      padding: 56px 40px 40px;
-      overflow-y: auto;
+      position: relative;
+      padding: 36px 40px;
     }
 
     .hero {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      max-width: 520px;
+      position: relative;
+      height: 100%;
       width: 100%;
-      gap: 0;
+    }
+
+    .hero-copy {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      max-width: 520px;
       padding: clamp(24px, 4vw, 40px);
       border: 1px solid rgba(230, 221, 201, 0.85);
       border-radius: 28px;
@@ -202,11 +203,14 @@
       font-weight: 400;
       color: var(--text-muted);
       line-height: 1.7;
-      margin-bottom: 36px;
+      margin-bottom: 0;
     }
 
     /* ── Store buttons ── */
     .store-row {
+      position: absolute;
+      left: 0;
+      bottom: 0;
       display: flex;
       flex-direction: row;
       gap: 12px;
@@ -275,9 +279,29 @@
     /* ── Responsive ── */
     @media (max-width: 720px) {
       header { padding: 12px 20px; }
-      main { padding: 48px 24px 32px; }
-      .hero { align-items: center; text-align: center; }
-      .store-row { justify-content: center; }
+      main {
+        padding: 24px;
+        overflow-y: auto;
+      }
+      .hero {
+        min-height: 720px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        gap: 18px;
+      }
+      .hero-copy,
+      .store-row {
+        position: static;
+      }
+      .hero-copy {
+        max-width: none;
+        text-align: center;
+      }
+      .store-row {
+        justify-content: center;
+        order: 2;
+      }
       .header-actions { gap: 6px; }
       .form-link { padding-inline: 12px; }
       .logo-image { width: 40px; height: 40px; }
@@ -331,25 +355,27 @@
   <!-- Hero -->
   <main>
     <div class="hero">
-      <h1 class="hero-tagline">
-        <span data-lang="en">Japan has a lot of support programs. Finding them is the hard part.</span>
-        <span data-lang="ja">日本には多くの支援制度があります。見つけることが難しいだけで。</span>
-        <span data-lang="zh">日本有很多支援制度。找到它们才是难点。</span>
-        <span data-lang="vi">Nhật Bản có rất nhiều chương trình hỗ trợ. Tìm kiếm chúng mới là phần khó.</span>
-        <span data-lang="ko">일본에는 지원 제도가 많습니다. 찾는 것이 어려울 뿐입니다.</span>
-        <span data-lang="es">Japón tiene muchos programas de apoyo. Encontrarlos es lo difícil.</span>
-        <span data-lang="pt">O Japão tem muitos programas de apoio. Encontrá-los é a parte difícil.</span>
-      </h1>
+      <div class="hero-copy">
+        <h1 class="hero-tagline">
+          <span data-lang="en">Japan has a lot of support programs. Finding them is the hard part.</span>
+          <span data-lang="ja">日本には多くの支援制度があります。見つけることが難しいだけで。</span>
+          <span data-lang="zh">日本有很多支援制度。找到它们才是难点。</span>
+          <span data-lang="vi">Nhật Bản có rất nhiều chương trình hỗ trợ. Tìm kiếm chúng mới là phần khó.</span>
+          <span data-lang="ko">일본에는 지원 제도가 많습니다. 찾는 것이 어려울 뿐입니다.</span>
+          <span data-lang="es">Japón tiene muchos programas de apoyo. Encontrarlos es lo difícil.</span>
+          <span data-lang="pt">O Japão tem muitos programas de apoio. Encontrá-los é a parte difícil.</span>
+        </h1>
 
-      <p class="hero-sub">
-        <span data-lang="en">Pension, housing, losing your job. Sollomy pulls directly from official government sources so you can see what's out there and whether it applies to you.</span>
-        <span data-lang="ja">年金、住宅、失業など、Sollomyは公式の行政情報をもとに、あなたに関係する支援を探せます。</span>
-        <span data-lang="zh">年金、住房、失业。Sollomy 直接来自官方政府信息来源，帮助您了解有哪些支援，以及是否适用于您。</span>
-        <span data-lang="vi">Lương hưu, nhà ở, mất việc làm. Sollomy lấy thông tin trực tiếp từ các nguồn chính thức của chính phủ để bạn biết có những hỗ trợ nào và liệu chúng có áp dụng cho bạn không.</span>
-        <span data-lang="ko">연금, 주거, 실직. Sollomy는 공식 정부 출처에서 직접 정보를 가져와 어떤 지원이 있는지, 나에게 해당되는지 확인할 수 있습니다.</span>
-        <span data-lang="es">Pensión, vivienda, pérdida de empleo. Sollomy extrae información directamente de fuentes oficiales del gobierno para que puedas ver qué hay disponible y si aplica a tu situación.</span>
-        <span data-lang="pt">Pensão, moradia, perda de emprego. O Sollomy busca diretamente nas fontes oficiais do governo para que você veja o que está disponível e se se aplica a você.</span>
-      </p>
+        <p class="hero-sub">
+          <span data-lang="en">Pension, housing, losing your job. Sollomy pulls directly from official government sources so you can see what's out there and whether it applies to you.</span>
+          <span data-lang="ja">年金、住宅、失業など、Sollomyは公式の行政情報をもとに、あなたに関係する支援を探せます。</span>
+          <span data-lang="zh">年金、住房、失业。Sollomy 直接来自官方政府信息来源，帮助您了解有哪些支援，以及是否适用于您。</span>
+          <span data-lang="vi">Lương hưu, nhà ở, mất việc làm. Sollomy lấy thông tin trực tiếp từ các nguồn chính thức của chính phủ để bạn biết có những hỗ trợ nào và liệu chúng có áp dụng cho bạn không.</span>
+          <span data-lang="ko">연금, 주거, 실직. Sollomy는 공식 정부 출처에서 직접 정보를 가져와 어떤 지원이 있는지, 나에게 해당되는지 확인할 수 있습니다.</span>
+          <span data-lang="es">Pensión, vivienda, pérdida de empleo. Sollomy extrae información directamente de fuentes oficiales del gobierno para que puedas ver qué hay disponible y si aplica a tu situación.</span>
+          <span data-lang="pt">Pensão, moradia, perda de emprego. O Sollomy busca diretamente nas fontes oficiais do governo para que você veja o que está disponível e se se aplica a você.</span>
+        </p>
+      </div>
 
       <div class="store-row">
         <a href="#" class="store-btn" aria-label="Download on the App Store">
