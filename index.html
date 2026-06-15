@@ -189,6 +189,12 @@
         cursor: pointer;
       }
 
+      .menu-toggle,
+      .mobile-menu,
+      .mobile-art {
+        display: none;
+      }
+
       .hero {
         position: relative;
         width: min(100%, 1500px);
@@ -412,88 +418,236 @@
 
       @media (max-width: 760px) {
         .site-header {
-          min-height: 76px;
+          position: relative;
+          display: flex;
+          justify-content: space-between;
+          min-height: 104px;
+          gap: 14px;
+          padding: 20px 28px;
+        }
+
+        .brand {
+          flex: 0 1 auto;
+          min-width: 0;
           gap: 12px;
-          padding: 10px 16px;
         }
 
         .brand-mark {
-          width: 44px;
-          height: 44px;
+          width: 54px;
+          height: 54px;
         }
 
         .brand-name {
-          display: none;
+          display: inline;
+          font-size: 2rem;
         }
 
         .header-actions {
-          gap: 8px;
+          flex: 0 0 auto;
+          gap: 12px;
         }
 
         .header-actions > .button {
-          min-height: 44px;
-          padding: 0 16px;
-          font-size: 0.82rem;
+          min-height: 54px;
+          padding: 0 24px;
+          font-size: 0.95rem;
         }
 
-        .language-select {
-          width: 116px;
-          min-height: 44px;
-          padding-right: 12px;
-          font-size: 0.82rem;
+        .header-actions > .language-control {
+          display: none;
+        }
+
+        .menu-toggle {
+          display: grid;
+          place-items: center;
+          width: 54px;
+          height: 54px;
+          padding: 0;
+          border: 1px solid var(--line);
+          border-radius: 50%;
+          background: rgba(255, 248, 238, 0.66);
+          color: var(--ink);
+          cursor: pointer;
+        }
+
+        .menu-toggle span,
+        .menu-toggle::before,
+        .menu-toggle::after {
+          content: "";
+          display: block;
+          width: 22px;
+          height: 2px;
+          border-radius: 2px;
+          background: currentColor;
+          transition: transform 160ms ease, opacity 160ms ease;
+        }
+
+        .menu-toggle span {
+          margin: 5px 0;
+        }
+
+        .menu-toggle[aria-expanded="true"] span {
+          opacity: 0;
+        }
+
+        .menu-toggle[aria-expanded="true"]::before {
+          transform: translateY(7px) rotate(45deg);
+        }
+
+        .menu-toggle[aria-expanded="true"]::after {
+          transform: translateY(-7px) rotate(-45deg);
+        }
+
+        .mobile-menu {
+          position: absolute;
+          top: calc(100% - 8px);
+          right: 20px;
+          z-index: 30;
+          width: min(280px, calc(100vw - 40px));
+          padding: 16px;
+          border: 1px solid var(--line);
+          border-radius: 20px;
+          background: rgba(255, 248, 238, 0.97);
+          box-shadow: var(--shadow);
+        }
+
+        .mobile-menu.is-open {
+          display: grid;
+          gap: 8px;
+        }
+
+        .mobile-menu a {
+          padding: 10px 12px;
+          border-radius: 10px;
+          font-weight: 600;
+          text-decoration: none;
+        }
+
+        .mobile-menu a:hover,
+        .mobile-menu a:focus-visible {
+          background: rgba(89, 109, 73, 0.1);
+        }
+
+        .mobile-menu .language-control {
+          margin-top: 6px;
+        }
+
+        .mobile-menu .language-select {
+          width: 100%;
+          min-height: 46px;
         }
 
         .hero {
-          min-height: 1080px;
-          padding: 20px 20px 44px;
-          background-image:
-            linear-gradient(
-              180deg,
-              rgba(247, 235, 221, 1) 0%,
-              rgba(247, 235, 221, 0.98) 37%,
-              rgba(247, 235, 221, 0.58) 52%,
-              rgba(247, 235, 221, 0.04) 72%
-            ),
-            url("assets/sollomy-hero.png");
-          background-position: 61% bottom;
-          background-size: auto 68%;
+          min-height: auto;
+          padding: 74px 0 42px;
+          overflow: hidden;
+          background: none;
         }
 
         .hero-copy {
           width: 100%;
           max-width: none;
-          padding-top: 12px;
-          padding-bottom: 0;
+          padding: 0 38px;
         }
 
         .hero-title {
-          max-width: 520px;
-          font-size: clamp(2.65rem, 11.5vw, 3.55rem);
-          line-height: 1.02;
+          max-width: 560px;
+          font-size: clamp(3.1rem, 12.5vw, 4.1rem);
+          line-height: 1.08;
           overflow-wrap: break-word;
         }
 
         .hero-accent {
-          font-size: 0.58em;
+          margin-top: 10px;
+          font-size: 0.62em;
         }
 
         .hero-description {
-          max-width: 520px;
+          max-width: 560px;
+          font-size: 1.05rem;
+          line-height: 1.72;
+        }
+
+        .short-rule {
+          margin: 30px 0;
+        }
+
+        .hero-actions {
+          flex-wrap: nowrap;
+          gap: 14px;
+          margin-top: 30px;
+        }
+
+        .hero-actions .button {
+          flex: 1 1 0;
+          min-width: 0;
+          min-height: 54px;
+          padding: 0 16px;
+        }
+
+        .mobile-art {
+          display: block;
+          width: 100%;
+          height: clamp(520px, 150vw, 690px);
+          margin: 12px 0 -28px;
+          background-image: url("assets/sollomy-hero.png");
+          background-position: 62% center;
+          background-repeat: no-repeat;
+          background-size: auto 100%;
         }
 
         .benefits {
-          position: absolute;
-          left: 20px;
-          bottom: 36px;
+          position: relative;
+          left: auto;
+          bottom: auto;
           grid-template-columns: 1fr;
-          width: calc(100% - 40px);
-          max-width: 440px;
-          margin: 0;
-          padding: 18px;
-          border: 1px solid rgba(73, 63, 48, 0.14);
-          border-radius: 24px;
-          background: rgba(247, 235, 221, 0.84);
-          backdrop-filter: blur(10px);
+          gap: 0;
+          width: auto;
+          max-width: none;
+          margin: 0 38px;
+          padding: 0;
+          border: 0;
+          border-radius: 0;
+          background: transparent;
+          backdrop-filter: none;
+        }
+
+        .benefit {
+          position: relative;
+          grid-template-columns: 58px minmax(0, 1fr);
+          gap: 16px;
+          min-height: 96px;
+          padding: 18px 34px 18px 0;
+          border-bottom: 1px solid var(--line);
+          align-items: center;
+        }
+
+        .benefit:last-child {
+          border-bottom: 0;
+        }
+
+        .benefit::after {
+          content: "";
+          position: absolute;
+          right: 4px;
+          width: 11px;
+          height: 11px;
+          border-top: 2px solid var(--green-dark);
+          border-right: 2px solid var(--green-dark);
+          transform: rotate(45deg);
+        }
+
+        .benefit-icon {
+          width: 58px;
+          height: 58px;
+        }
+
+        .benefit strong {
+          font-size: 1rem;
+        }
+
+        .benefit p {
+          font-size: 0.9rem;
         }
 
         .details-inner {
@@ -512,56 +666,67 @@
         }
       }
 
-      @media (max-width: 430px) {
+      @media (max-width: 600px) {
         .site-header {
-          grid-template-columns: 40px minmax(0, 1fr);
-          width: 100%;
-          padding-inline: 12px;
-          overflow: hidden;
+          min-height: 82px;
+          gap: 8px;
+          padding: 12px;
         }
 
         .brand {
-          min-width: 0;
+          gap: 8px;
         }
 
         .brand-mark {
-          width: 40px;
-          height: 40px;
+          width: 42px;
+          height: 42px;
+        }
+
+        .brand-name {
+          font-size: 1.45rem;
         }
 
         .header-actions {
-          width: 100%;
-          min-width: 0;
-          justify-content: flex-end;
           gap: 6px;
         }
 
         .header-actions > .button {
-          flex: 0 1 auto;
-          min-height: 42px;
-          padding: 0 10px;
-          font-size: 0.72rem;
+          min-height: 44px;
+          padding: 0 14px;
+          font-size: 0.76rem;
           white-space: nowrap;
         }
 
-        .language-control {
-          flex: 0 1 82px;
-          min-width: 0;
+        .menu-toggle {
+          width: 44px;
+          height: 44px;
         }
 
-        .language-control svg {
-          display: none;
+        .hero {
+          padding-top: 50px;
         }
 
-        .language-select {
-          width: 100%;
-          min-width: 0;
-          padding: 0 6px;
-          font-size: 0.7rem;
+        .hero-copy {
+          padding: 0 30px;
         }
 
-        .hero-actions .button {
-          flex: 1 1 150px;
+        .hero-title {
+          max-width: 305px;
+          font-size: clamp(2.55rem, 11vw, 2.95rem);
+        }
+
+        .hero-description {
+          font-size: 0.98rem;
+        }
+
+        .mobile-art {
+          height: clamp(500px, 156vw, 640px);
+          margin-top: 8px;
+          background-position: 72% center;
+        }
+
+        .benefits {
+          margin: 0 30px;
         }
       }
     </style>
@@ -605,6 +770,37 @@
             <option value="pt">Português</option>
           </select>
         </label>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Open menu"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+        >
+          <span></span>
+        </button>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu">
+        <a href="#explore" data-i18n="navExplore">Explore</a>
+        <a href="#discover" data-i18n="navDiscover">Discover</a>
+        <a href="#resources" data-i18n="navResources">Resources</a>
+        <a href="#about" data-i18n="navAbout">About</a>
+        <label class="language-control">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" />
+          </svg>
+          <select class="language-select" aria-label="Language">
+            <option value="en">English</option>
+            <option value="ja">Japanese</option>
+            <option value="zh">Chinese</option>
+            <option value="vi">Vietnamese</option>
+            <option value="ko">Korean</option>
+            <option value="es">Spanish</option>
+            <option value="pt">Portuguese</option>
+          </select>
+        </label>
       </div>
     </header>
 
@@ -629,6 +825,8 @@
             </a>
           </div>
         </div>
+
+        <div class="mobile-art" aria-hidden="true"></div>
 
         <div class="benefits" id="discover">
           <article class="benefit">
@@ -900,7 +1098,9 @@
 
         document.documentElement.lang = language;
         document.documentElement.dataset.lang = language;
-        document.querySelector(".language-select").value = language;
+        document.querySelectorAll(".language-select").forEach((selector) => {
+          selector.value = language;
+        });
 
         document.querySelectorAll("[data-i18n]").forEach((element) => {
           const translation = copy[element.dataset.i18n];
@@ -916,8 +1116,34 @@
         }
       }
 
-      document.querySelector(".language-select").addEventListener("change", (event) => {
-        setLanguage(event.target.value);
+      document.querySelectorAll(".language-select").forEach((selector) => {
+        selector.addEventListener("change", (event) => {
+          setLanguage(event.target.value);
+        });
+      });
+
+      const menuToggle = document.querySelector(".menu-toggle");
+      const mobileMenu = document.querySelector(".mobile-menu");
+
+      function closeMobileMenu() {
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open menu");
+        mobileMenu.classList.remove("is-open");
+      }
+
+      menuToggle.addEventListener("click", () => {
+        const opening = menuToggle.getAttribute("aria-expanded") !== "true";
+        menuToggle.setAttribute("aria-expanded", String(opening));
+        menuToggle.setAttribute("aria-label", opening ? "Close menu" : "Open menu");
+        mobileMenu.classList.toggle("is-open", opening);
+      });
+
+      mobileMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", closeMobileMenu);
+      });
+
+      document.addEventListener("click", (event) => {
+        if (!event.target.closest(".site-header")) closeMobileMenu();
       });
 
       setLanguage(document.documentElement.dataset.lang, false);
