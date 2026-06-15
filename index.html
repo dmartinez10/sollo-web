@@ -448,6 +448,7 @@
 
       @media (max-width: 1050px) {
         .site-header {
+          position: sticky;
           grid-template-columns: auto 1fr;
         }
 
@@ -457,6 +458,86 @@
 
         .header-actions {
           justify-self: end;
+        }
+
+        .menu-toggle {
+          display: grid;
+          place-items: center;
+          width: 50px;
+          height: 50px;
+          padding: 0;
+          border: 1px solid var(--line);
+          border-radius: 50%;
+          background: rgba(255, 248, 238, 0.66);
+          color: var(--ink);
+          cursor: pointer;
+        }
+
+        .menu-toggle span,
+        .menu-toggle::before,
+        .menu-toggle::after {
+          content: "";
+          display: block;
+          width: 22px;
+          height: 2px;
+          border-radius: 2px;
+          background: currentColor;
+          transition: transform 160ms ease, opacity 160ms ease;
+        }
+
+        .menu-toggle span {
+          margin: 5px 0;
+        }
+
+        .menu-toggle[aria-expanded="true"] span {
+          opacity: 0;
+        }
+
+        .menu-toggle[aria-expanded="true"]::before {
+          transform: translateY(7px) rotate(45deg);
+        }
+
+        .menu-toggle[aria-expanded="true"]::after {
+          transform: translateY(-7px) rotate(-45deg);
+        }
+
+        .mobile-menu {
+          position: absolute;
+          top: calc(100% - 8px);
+          right: clamp(20px, 5vw, 76px);
+          z-index: 30;
+          width: min(280px, calc(100vw - 40px));
+          padding: 16px;
+          border: 1px solid var(--line);
+          border-radius: 20px;
+          background: rgba(255, 248, 238, 0.97);
+          box-shadow: var(--shadow);
+        }
+
+        .mobile-menu.is-open {
+          display: grid;
+          gap: 8px;
+        }
+
+        .mobile-menu a {
+          padding: 10px 12px;
+          border-radius: 10px;
+          font-weight: 600;
+          text-decoration: none;
+        }
+
+        .mobile-menu a:hover,
+        .mobile-menu a:focus-visible {
+          background: rgba(89, 109, 73, 0.1);
+        }
+
+        .mobile-menu .language-control {
+          margin-top: 6px;
+        }
+
+        .mobile-menu .language-select {
+          width: 100%;
+          min-height: 46px;
         }
 
         .hero-title {
