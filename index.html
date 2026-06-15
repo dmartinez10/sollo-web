@@ -1,467 +1,867 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sollomy: Japanese government support, made clear</title>
-  <meta name="description" content="Sollomy helps you find and understand Japanese government support programs. Pension, housing, job loss, and more. Available on iOS and Android." />
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Sollomy: Japanese government support, made clear" />
-  <meta property="og:description" content="Pension, housing, job loss, and more. Find official Japanese government support programs in your language." />
-  <meta property="og:site_name" content="Sollomy" />
-
-  <!-- Set lang before render to avoid flash -->
-  <script>
-    (function() {
-      const LANGS = ['en', 'ja', 'zh', 'vi', 'ko', 'es', 'pt'];
-      const HTML_LANG = { en: 'en', ja: 'ja', zh: 'zh', vi: 'vi', ko: 'ko', es: 'es', pt: 'pt' };
-      const preferred = navigator.languages || [navigator.language];
-      let matched = 'en';
-      for (const loc of preferred) {
-        const code = loc.split('-')[0].toLowerCase();
-        if (LANGS.includes(code)) { matched = code; break; }
-      }
-      document.documentElement.lang = HTML_LANG[matched] || matched;
-      document.documentElement.dataset.lang = matched;
-    })();
-  </script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html {
-      height: 100dvh;
-      overflow: hidden;
-    }
-
-    :root {
-      --bg:         #F4EFE3;
-      --surface:    #FFFFFF;
-      --surface2:   #E5EAD7;
-      --primary:    #5C6E48;
-      --text:       #232B26;
-      --text-muted: #5E6657;
-      --text-light: #8A8F7E;
-      --border:     #E6DDC9;
-    }
-
-    body {
-      font-family: 'Noto Sans JP', sans-serif;
-      background-color: #F7EBDD;
-      background-image: url('assets/sollomy-logo.png');
-      background-position: center calc(50% - 12px);
-      background-repeat: no-repeat;
-      background-size: contain;
-      color: var(--text);
-      height: 100dvh;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* ── Header ── */
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 40px;
-      border-bottom: 1px solid var(--border);
-      background: rgba(247, 235, 221, 0.88);
-      backdrop-filter: blur(8px);
-      flex-shrink: 0;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-    }
-
-    .logo-image {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      object-fit: cover;
-      box-shadow: 0 3px 12px rgba(35, 43, 38, 0.12);
-    }
-
-    .wordmark {
-      font-family: 'Fraunces', serif;
-      font-weight: 600;
-      font-size: 22px;
-      color: var(--text);
-      letter-spacing: -0.01em;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .form-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 40px;
-      padding: 8px 16px;
-      border-radius: 999px;
-      background: var(--primary);
-      color: var(--surface);
-      font-size: 13px;
-      font-weight: 700;
-      text-decoration: none;
-      transition: opacity 0.15s, transform 0.15s;
-    }
-
-    .form-link:hover,
-    .form-link:focus-visible {
-      opacity: 0.86;
-      transform: translateY(-1px);
-    }
-
-    /* ── Language select ── */
-    .lang-select-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .lang-select-wrap svg {
-      position: absolute;
-      left: 10px;
-      pointer-events: none;
-      color: var(--text-muted);
-    }
-
-    .lang-select {
-      font-family: 'Noto Sans JP', sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text);
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 9px 14px 9px 32px;
-      line-height: 1.6;
-      cursor: pointer;
-      appearance: none;
-      -webkit-appearance: none;
-      outline: none;
-      transition: border-color 0.15s;
-    }
-
-    .lang-select:hover,
-    .lang-select:focus {
-      border-color: var(--primary);
-    }
-
-    /* ── Hero ── */
-    main {
-      flex: 1;
-      min-height: 0;
-      position: relative;
-      padding: 36px 40px;
-    }
-
-    .hero {
-      position: relative;
-      height: 100%;
-      width: 100%;
-    }
-
-    .hero-copy {
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      max-width: 370px;
-      padding: clamp(24px, 4vw, 40px);
-      border: 2px solid #02111A;
-      border-radius: 28px;
-      background: rgba(247, 236, 225, 0.9);
-      box-shadow: 0 20px 60px rgba(35, 43, 38, 0.12);
-      backdrop-filter: blur(10px);
-    }
-
-    .hero-tagline {
-      font-size: clamp(24px, 3vw, 34px);
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.3;
-      margin-bottom: 20px;
-    }
-
-    .hero-sub {
-      font-size: 16px;
-      font-weight: 400;
-      color: var(--text-muted);
-      line-height: 1.7;
-      margin-bottom: 0;
-    }
-
-    /* ── Store buttons ── */
-    .store-row {
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      display: flex;
-      flex-direction: column-reverse;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .store-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      width: 180px;
-      background: var(--text);
-      color: #FFFFFF;
-      text-decoration: none;
-      padding: 14px 22px;
-      border-radius: 16px;
-      transition: opacity 0.15s, transform 0.15s;
-    }
-
-    .store-btn:hover {
-      opacity: 0.82;
-      transform: translateY(-2px);
-    }
-
-    .store-btn svg { flex-shrink: 0; }
-
-    .store-btn-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.2;
-    }
-
-    .store-btn-sub {
-      font-size: 10px;
-      font-weight: 500;
-      opacity: 0.65;
-      letter-spacing: 0.03em;
-    }
-
-    .store-btn-name {
-      font-size: 16px;
-      font-weight: 700;
-    }
-
-    /* ── Footer ── */
-    footer {
-      text-align: center;
-      padding: 14px 40px;
-      flex-shrink: 0;
-      font-size: 12px;
-      color: var(--text-light);
-      font-weight: 500;
-    }
-
-    /* ── i18n ── */
-    body [data-lang] { display: none; }
-    html[data-lang="en"] body [data-lang="en"],
-    html[data-lang="ja"] body [data-lang="ja"],
-    html[data-lang="zh"] body [data-lang="zh"],
-    html[data-lang="vi"] body [data-lang="vi"],
-    html[data-lang="ko"] body [data-lang="ko"],
-    html[data-lang="es"] body [data-lang="es"],
-    html[data-lang="pt"] body [data-lang="pt"] {
-      display: inline;
-    }
-
-    /* ── Responsive ── */
-    @media (max-width: 720px) {
-      header { padding: 12px 20px; }
-      main {
-        padding: 24px;
-        overflow-y: auto;
-      }
-      .hero {
-        min-height: 720px;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-end;
-        gap: 18px;
-      }
-      .hero-copy,
-      .store-row {
-        position: static;
-      }
-      .hero-copy {
-        max-width: none;
-        text-align: center;
-      }
-      .store-row {
-        justify-content: center;
-        align-items: center;
-        order: 2;
-      }
-      .header-actions { gap: 6px; }
-      .form-link { padding-inline: 12px; }
-      .logo-image { width: 40px; height: 40px; }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Header -->
-  <header>
-    <a href="/" class="logo" aria-label="Sollomy">
-      <img
-        class="logo-image"
-        src="assets/sollomy-logo.png"
-        alt=""
-        width="48"
-        height="48"
-      />
-      <span class="wordmark">sollo</span>
-    </a>
-
-    <div class="header-actions">
-      <a href="form.html" class="form-link">
-        <span data-lang="en">Open form</span>
-        <span data-lang="ja">フォーム</span>
-        <span data-lang="zh">打开表单</span>
-        <span data-lang="vi">Mở biểu mẫu</span>
-        <span data-lang="ko">양식 열기</span>
-        <span data-lang="es">Abrir formulario</span>
-        <span data-lang="pt">Abrir formulário</span>
-      </a>
-
-      <div class="lang-select-wrap">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/>
-          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-        </svg>
-        <select class="lang-select" aria-label="Language">
-          <option value="en">English</option>
-          <option value="ja">日本語</option>
-          <option value="zh">中文</option>
-          <option value="vi">Tiếng Việt</option>
-          <option value="ko">한국어</option>
-          <option value="es">Español</option>
-          <option value="pt">Português</option>
-        </select>
-      </div>
-    </div>
-  </header>
-
-  <!-- Hero -->
-  <main>
-    <div class="hero">
-      <div class="hero-copy">
-        <h1 class="hero-tagline">
-          <span data-lang="en">Japan has a lot of support programs. Finding them is the hard part.</span>
-          <span data-lang="ja">日本には多くの支援制度があります。見つけることが難しいだけで。</span>
-          <span data-lang="zh">日本有很多支援制度。找到它们才是难点。</span>
-          <span data-lang="vi">Nhật Bản có rất nhiều chương trình hỗ trợ. Tìm kiếm chúng mới là phần khó.</span>
-          <span data-lang="ko">일본에는 지원 제도가 많습니다. 찾는 것이 어려울 뿐입니다.</span>
-          <span data-lang="es">Japón tiene muchos programas de apoyo. Encontrarlos es lo difícil.</span>
-          <span data-lang="pt">O Japão tem muitos programas de apoio. Encontrá-los é a parte difícil.</span>
-        </h1>
-
-        <p class="hero-sub">
-          <span data-lang="en">Pension, housing, losing your job. Sollomy pulls directly from official government sources so you can see what's out there and whether it applies to you.</span>
-          <span data-lang="ja">年金、住宅、失業など、Sollomyは公式の行政情報をもとに、あなたに関係する支援を探せます。</span>
-          <span data-lang="zh">年金、住房、失业。Sollomy 直接来自官方政府信息来源，帮助您了解有哪些支援，以及是否适用于您。</span>
-          <span data-lang="vi">Lương hưu, nhà ở, mất việc làm. Sollomy lấy thông tin trực tiếp từ các nguồn chính thức của chính phủ để bạn biết có những hỗ trợ nào và liệu chúng có áp dụng cho bạn không.</span>
-          <span data-lang="ko">연금, 주거, 실직. Sollomy는 공식 정부 출처에서 직접 정보를 가져와 어떤 지원이 있는지, 나에게 해당되는지 확인할 수 있습니다.</span>
-          <span data-lang="es">Pensión, vivienda, pérdida de empleo. Sollomy extrae información directamente de fuentes oficiales del gobierno para que puedas ver qué hay disponible y si aplica a tu situación.</span>
-          <span data-lang="pt">Pensão, moradia, perda de emprego. O Sollomy busca diretamente nas fontes oficiais do governo para que você veja o que está disponível e se se aplica a você.</span>
-        </p>
-      </div>
-
-      <div class="store-row">
-        <a href="#" class="store-btn" aria-label="Download on the App Store">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
-            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
-          </svg>
-          <div class="store-btn-text">
-            <span class="store-btn-sub">
-              <span data-lang="en">Download on the</span>
-              <span data-lang="ja">App Storeで</span>
-              <span data-lang="zh">下载于</span>
-              <span data-lang="vi">Tải trên</span>
-              <span data-lang="ko">다운로드</span>
-              <span data-lang="es">Disponible en</span>
-              <span data-lang="pt">Disponível na</span>
-            </span>
-            <span class="store-btn-name">App Store</span>
-          </div>
-        </a>
-
-        <a href="#" class="store-btn" aria-label="Get it on Google Play">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
-            <path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.36.6 1.24 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8z"/>
-          </svg>
-          <div class="store-btn-text">
-            <span class="store-btn-sub">
-              <span data-lang="en">Get it on</span>
-              <span data-lang="ja">Google Playで</span>
-              <span data-lang="zh">下载于</span>
-              <span data-lang="vi">Tải trên</span>
-              <span data-lang="ko">다운로드</span>
-              <span data-lang="es">Disponible en</span>
-              <span data-lang="pt">Disponível no</span>
-            </span>
-            <span class="store-btn-name">Google Play</span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </main>
-
-  <!-- Footer -->
-  <footer>
-    &copy; 2026 Sollomy
-  </footer>
-
-  <script>
-    const LANGS = ['en', 'ja', 'zh', 'vi', 'ko', 'es', 'pt'];
-    const HTML_LANG = { en: 'en', ja: 'ja', zh: 'zh', vi: 'vi', ko: 'ko', es: 'es', pt: 'pt' };
-
-    function setLang(requestedLang, savePreference = true) {
-      const lang = LANGS.includes(requestedLang) ? requestedLang : 'en';
-      document.documentElement.dataset.lang = lang;
-      document.documentElement.lang = HTML_LANG[lang];
-
-      const sel = document.querySelector('.lang-select');
-      if (sel) sel.value = lang;
-
-      if (savePreference) {
+<!doctype html>
+<html lang="en" data-lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Sollomy helps people find and understand Japanese government support."
+    />
+    <title>Sollomy | Information you can trust</title>
+    <script>
+      (() => {
+        const supported = ["en", "ja", "zh", "vi", "ko", "es", "pt"];
+        let saved;
         try {
-          localStorage.setItem('sollomy-language', lang);
+          saved = localStorage.getItem("sollomy-language");
         } catch {
-          // Language switching still works when storage is unavailable.
+          saved = null;
+        }
+        const browser = (navigator.language || "en").split("-")[0].toLowerCase();
+        const language = supported.includes(saved)
+          ? saved
+          : supported.includes(browser)
+            ? browser
+            : "en";
+        document.documentElement.lang = language;
+        document.documentElement.dataset.lang = language;
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Noto+Sans+JP:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --paper: #f7ebdd;
+        --paper-light: #fff8ee;
+        --ink: #17231d;
+        --muted: #5e665d;
+        --green: #596d49;
+        --green-dark: #405335;
+        --rust: #ad4d30;
+        --line: rgba(73, 63, 48, 0.24);
+        --shadow: 0 20px 60px rgba(63, 45, 28, 0.11);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(circle at 18% 8%, rgba(255, 255, 255, 0.45), transparent 32rem),
+          var(--paper);
+        color: var(--ink);
+        font-family: "Noto Sans JP", sans-serif;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 36px;
+        min-height: 88px;
+        padding: 14px clamp(24px, 5vw, 76px);
+        border-bottom: 1px solid transparent;
+        background: rgba(247, 235, 221, 0.88);
+        backdrop-filter: blur(14px);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        object-fit: cover;
+        box-shadow: 0 5px 18px rgba(23, 35, 29, 0.12);
+      }
+
+      .brand-name {
+        font-family: "Fraunces", serif;
+        font-size: clamp(1.65rem, 2.6vw, 2.25rem);
+        font-weight: 600;
+        letter-spacing: -0.04em;
+      }
+
+      .main-nav {
+        display: flex;
+        justify-content: center;
+        gap: clamp(24px, 4vw, 56px);
+      }
+
+      .main-nav a {
+        font-size: 0.96rem;
+        font-weight: 600;
+        text-decoration: none;
+        text-underline-offset: 6px;
+      }
+
+      .main-nav a:hover,
+      .main-nav a:focus-visible {
+        color: var(--green-dark);
+        text-decoration: underline;
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 50px;
+        padding: 0 26px;
+        border: 1px solid var(--green);
+        border-radius: 999px;
+        font: inherit;
+        font-weight: 700;
+        text-decoration: none;
+        transition: transform 160ms ease, background 160ms ease, color 160ms ease;
+      }
+
+      .button:hover,
+      .button:focus-visible {
+        transform: translateY(-2px);
+      }
+
+      .button-primary {
+        background: var(--green);
+        color: white;
+      }
+
+      .button-primary:hover,
+      .button-primary:focus-visible {
+        background: var(--green-dark);
+      }
+
+      .button-secondary {
+        background: rgba(255, 248, 238, 0.56);
+        color: var(--ink);
+      }
+
+      .language-control {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+
+      .language-control svg {
+        position: absolute;
+        left: 17px;
+        width: 18px;
+        pointer-events: none;
+      }
+
+      .language-select {
+        min-height: 50px;
+        padding: 0 38px 0 46px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 248, 238, 0.64);
+        color: var(--ink);
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .hero {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(310px, 0.78fr) minmax(500px, 1.22fr);
+        align-items: center;
+        min-height: calc(100vh - 88px);
+        padding: 38px clamp(24px, 6vw, 94px) 54px;
+        overflow: hidden;
+      }
+
+      .hero-copy {
+        position: relative;
+        z-index: 2;
+        max-width: 530px;
+        padding: 34px 0 20px;
+      }
+
+      .hero-title {
+        margin: 0;
+        font-family: "Fraunces", serif;
+        font-size: clamp(3.2rem, 6vw, 5.9rem);
+        font-weight: 400;
+        letter-spacing: -0.055em;
+        line-height: 0.98;
+      }
+
+      .hero-accent {
+        display: block;
+        margin-top: 16px;
+        color: var(--rust);
+        font-size: 0.66em;
+        font-style: italic;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+      }
+
+      .short-rule {
+        width: 66px;
+        height: 1px;
+        margin: 34px 0;
+        border: 0;
+        background: #766b57;
+      }
+
+      .hero-description {
+        max-width: 405px;
+        margin: 0;
+        color: #343c36;
+        font-size: clamp(1rem, 1.45vw, 1.22rem);
+        line-height: 1.75;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-top: 38px;
+      }
+
+      .hero-art {
+        position: relative;
+        z-index: 1;
+        width: min(67vw, 980px);
+        max-width: none;
+        justify-self: end;
+        margin-right: -5vw;
+        filter: drop-shadow(0 28px 32px rgba(132, 72, 39, 0.1));
+      }
+
+      .journey {
+        position: absolute;
+        z-index: 3;
+        top: 33%;
+        right: clamp(22px, 3vw, 54px);
+        display: grid;
+        gap: 4px;
+        color: var(--ink);
+        font-size: 0.76rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .journey-step {
+        display: grid;
+        grid-template-columns: 1fr 14px;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .journey-step::after {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border: 1px solid var(--rust);
+        border-radius: 50%;
+        background: var(--paper);
+      }
+
+      .journey-line {
+        justify-self: end;
+        width: 1px;
+        height: 28px;
+        margin-right: 3px;
+        background: repeating-linear-gradient(
+          to bottom,
+          var(--rust) 0 3px,
+          transparent 3px 6px
+        );
+      }
+
+      .benefits {
+        position: relative;
+        z-index: 4;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+        max-width: 760px;
+        margin-top: 54px;
+      }
+
+      .benefit {
+        display: grid;
+        grid-template-columns: 50px 1fr;
+        gap: 14px;
+        align-items: start;
+      }
+
+      .benefit-icon,
+      .footer-icon {
+        display: grid;
+        place-items: center;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: rgba(255, 248, 238, 0.7);
+        color: #77603e;
+      }
+
+      .benefit-icon svg,
+      .footer-icon svg {
+        width: 25px;
+        height: 25px;
+      }
+
+      .benefit strong {
+        display: block;
+        margin: 3px 0 4px;
+        font-size: 0.9rem;
+      }
+
+      .benefit p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.78rem;
+        line-height: 1.45;
+      }
+
+      .details {
+        scroll-margin-top: 110px;
+        border-top: 1px solid var(--line);
+        background: rgba(255, 248, 238, 0.32);
+      }
+
+      .details-inner {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        max-width: 1080px;
+        margin: auto;
+        padding: 34px 24px;
+      }
+
+      .detail {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        min-height: 64px;
+        padding: 0 34px;
+        font-family: "Fraunces", serif;
+        font-size: 1.15rem;
+      }
+
+      .detail + .detail {
+        border-left: 1px solid #8b775a;
+      }
+
+      .footer-icon {
+        flex: 0 0 auto;
+        background: transparent;
+      }
+
+      @media (max-width: 1050px) {
+        .site-header {
+          grid-template-columns: auto 1fr;
+        }
+
+        .main-nav {
+          display: none;
+        }
+
+        .header-actions {
+          justify-self: end;
+        }
+
+        .hero {
+          grid-template-columns: 0.82fr 1.18fr;
+        }
+
+        .journey {
+          display: none;
         }
       }
-    }
 
-    const languageSelect = document.querySelector('.lang-select');
-    languageSelect?.addEventListener('change', event => {
-      setLang(event.target.value);
-    });
+      @media (max-width: 760px) {
+        .site-header {
+          min-height: 76px;
+          gap: 12px;
+          padding: 10px 16px;
+        }
 
-    let savedLang;
-    try {
-      savedLang = localStorage.getItem('sollomy-language');
-    } catch {
-      savedLang = null;
-    }
+        .brand-mark {
+          width: 44px;
+          height: 44px;
+        }
 
-    const initialLang = LANGS.includes(savedLang)
-      ? savedLang
-      : document.documentElement.dataset.lang;
-    setLang(initialLang, false);
-  </script>
+        .brand-name {
+          display: none;
+        }
 
-</body>
+        .header-actions {
+          gap: 8px;
+        }
+
+        .header-actions > .button {
+          min-height: 44px;
+          padding: 0 16px;
+          font-size: 0.82rem;
+        }
+
+        .language-select {
+          width: 116px;
+          min-height: 44px;
+          padding-right: 12px;
+          font-size: 0.82rem;
+        }
+
+        .hero {
+          display: flex;
+          min-height: auto;
+          padding: 20px 20px 44px;
+        }
+
+        .hero-copy {
+          width: 100%;
+          max-width: none;
+          padding-top: 12px;
+        }
+
+        .hero-title {
+          max-width: 520px;
+          font-size: clamp(2.85rem, 14vw, 4.5rem);
+        }
+
+        .hero-description {
+          max-width: 520px;
+        }
+
+        .hero-art {
+          width: 115%;
+          margin: 12px -15% 0 0;
+        }
+
+        .benefits {
+          grid-template-columns: 1fr;
+          max-width: 440px;
+          margin-top: 36px;
+        }
+
+        .details-inner {
+          grid-template-columns: 1fr;
+          padding: 20px;
+        }
+
+        .detail {
+          justify-content: flex-start;
+          padding: 16px 24px;
+        }
+
+        .detail + .detail {
+          border-top: 1px solid var(--line);
+          border-left: 0;
+        }
+      }
+
+      @media (max-width: 430px) {
+        .language-control svg {
+          display: none;
+        }
+
+        .language-select {
+          width: 98px;
+          padding-left: 12px;
+        }
+
+        .hero-actions .button {
+          flex: 1 1 150px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Sollomy home">
+        <img
+          class="brand-mark"
+          src="assets/sollomy-logo.png"
+          alt=""
+          width="56"
+          height="56"
+        />
+        <span class="brand-name">sollomy</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#explore" data-i18n="navExplore">Explore</a>
+        <a href="#discover" data-i18n="navDiscover">Discover</a>
+        <a href="#resources" data-i18n="navResources">Resources</a>
+        <a href="#about" data-i18n="navAbout">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="button button-primary" href="form.html" data-i18n="openForm">
+          Open form
+        </a>
+        <label class="language-control">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" />
+          </svg>
+          <select class="language-select" aria-label="Language">
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+            <option value="zh">中文</option>
+            <option value="vi">Tiếng Việt</option>
+            <option value="ko">한국어</option>
+            <option value="es">Español</option>
+            <option value="pt">Português</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" id="explore">
+        <div class="hero-copy">
+          <h1 class="hero-title">
+            <span data-i18n="headline">Information you can trust.</span>
+            <em class="hero-accent" data-i18n="accent">Guidance you can use.</em>
+          </h1>
+          <hr class="short-rule" />
+          <p class="hero-description" data-i18n="description">
+            Sollomy pulls directly from official government sources so you can see
+            what is available and whether it applies to you.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="form.html" data-i18n="openForm">
+              Open form
+            </a>
+            <a class="button button-secondary" href="#about" data-i18n="learnMore">
+              Learn more
+            </a>
+          </div>
+
+          <div class="benefits" id="discover">
+            <article class="benefit">
+              <span class="benefit-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="M12 3 5 6v5c0 4.5 2.7 7.8 7 10 4.3-2.2 7-5.5 7-10V6l-7-3Z" />
+                  <path d="m9 12 2 2 4-5" />
+                </svg>
+              </span>
+              <div>
+                <strong data-i18n="benefitOfficialTitle">Official sources</strong>
+                <p data-i18n="benefitOfficialText">Direct from government sites</p>
+              </div>
+            </article>
+
+            <article class="benefit">
+              <span class="benefit-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m15.5 8.5-2.2 5-5 2.2 2.2-5 5-2.2Z" />
+                </svg>
+              </span>
+              <div>
+                <strong data-i18n="benefitClearTitle">Easy to understand</strong>
+                <p data-i18n="benefitClearText">Clear explanations in plain language</p>
+              </div>
+            </article>
+
+            <article class="benefit">
+              <span class="benefit-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="M12 20s-7-3.7-7-9.2C5 7.9 8.5 6.6 12 10c3.5-3.4 7-2.1 7 .8C19 16.3 12 20 12 20Z" />
+                  <path d="M3 19h5l2-2h4l2 2h5" />
+                </svg>
+              </span>
+              <div>
+                <strong data-i18n="benefitPersonalTitle">Made for you</strong>
+                <p data-i18n="benefitPersonalText">Information that fits your situation</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <img
+          class="hero-art"
+          src="assets/sollomy-hero.png"
+          alt=""
+          width="1536"
+          height="1024"
+        />
+
+        <div class="journey" aria-hidden="true">
+          <span class="journey-step" data-i18n="stepExplore">Explore</span>
+          <span class="journey-line"></span>
+          <span class="journey-step" data-i18n="stepDiscover">Discover</span>
+          <span class="journey-line"></span>
+          <span class="journey-step" data-i18n="stepUnderstand">Understand</span>
+          <span class="journey-line"></span>
+          <span class="journey-step" data-i18n="stepDecide">Decide</span>
+        </div>
+      </section>
+    </main>
+
+    <section class="details" id="about">
+      <div class="details-inner" id="resources">
+        <div class="detail">
+          <span class="footer-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M3 5.5A8 8 0 0 1 12 7v13a8 8 0 0 0-9-1.5v-13Z" />
+              <path d="M21 5.5A8 8 0 0 0 12 7v13a8 8 0 0 1 9-1.5v-13Z" />
+            </svg>
+          </span>
+          <span data-i18n="detailOfficial">Official information</span>
+        </div>
+        <div class="detail">
+          <span class="footer-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="7" r="4" />
+              <path d="M5 21v-2a7 7 0 0 1 14 0v2H5Z" />
+            </svg>
+          </span>
+          <span data-i18n="detailEasy">Easy to use</span>
+        </div>
+        <div class="detail">
+          <span class="footer-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="m8 12 3 3 5-6" />
+              <path d="M4 9c-2 2-2 5 0 7l4 4 4-4M20 9c2 2 2 5 0 7l-4 4-4-4" />
+            </svg>
+          </span>
+          <span data-i18n="detailSupport">Here for you</span>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      const translations = {
+        en: {
+          navExplore: "Explore",
+          navDiscover: "Discover",
+          navResources: "Resources",
+          navAbout: "About",
+          openForm: "Open form",
+          learnMore: "Learn more",
+          headline: "Information you can trust.",
+          accent: "Guidance you can use.",
+          description:
+            "Sollomy pulls directly from official government sources so you can see what is available and whether it applies to you.",
+          benefitOfficialTitle: "Official sources",
+          benefitOfficialText: "Direct from government sites",
+          benefitClearTitle: "Easy to understand",
+          benefitClearText: "Clear explanations in plain language",
+          benefitPersonalTitle: "Made for you",
+          benefitPersonalText: "Information that fits your situation",
+          stepExplore: "Explore",
+          stepDiscover: "Discover",
+          stepUnderstand: "Understand",
+          stepDecide: "Decide",
+          detailOfficial: "Official information",
+          detailEasy: "Easy to use",
+          detailSupport: "Here for you"
+        },
+        ja: {
+          navExplore: "探す",
+          navDiscover: "見つける",
+          navResources: "資料",
+          navAbout: "概要",
+          openForm: "フォームを開く",
+          learnMore: "詳しく見る",
+          headline: "信頼できる情報。",
+          accent: "役立つガイダンス。",
+          description:
+            "Sollomyは公式の行政情報をもとに、利用できる支援とあなたが対象になるかを分かりやすく案内します。",
+          benefitOfficialTitle: "公式情報",
+          benefitOfficialText: "政府サイトから直接取得",
+          benefitClearTitle: "分かりやすい",
+          benefitClearText: "やさしい言葉で明確に説明",
+          benefitPersonalTitle: "あなたのために",
+          benefitPersonalText: "状況に合った情報",
+          stepExplore: "探す",
+          stepDiscover: "見つける",
+          stepUnderstand: "理解する",
+          stepDecide: "決める",
+          detailOfficial: "公式情報",
+          detailEasy: "使いやすい",
+          detailSupport: "あなたをサポート"
+        },
+        zh: {
+          navExplore: "探索",
+          navDiscover: "发现",
+          navResources: "资源",
+          navAbout: "关于",
+          openForm: "打开表单",
+          learnMore: "了解更多",
+          headline: "值得信赖的信息。",
+          accent: "真正实用的指引。",
+          description:
+            "Sollomy直接整理日本政府官方信息，帮助您了解有哪些支援，以及这些支援是否适用于您。",
+          benefitOfficialTitle: "官方来源",
+          benefitOfficialText: "直接来自政府网站",
+          benefitClearTitle: "简单易懂",
+          benefitClearText: "使用清晰易懂的语言",
+          benefitPersonalTitle: "为您而设",
+          benefitPersonalText: "符合您情况的信息",
+          stepExplore: "探索",
+          stepDiscover: "发现",
+          stepUnderstand: "理解",
+          stepDecide: "决定",
+          detailOfficial: "官方信息",
+          detailEasy: "易于使用",
+          detailSupport: "为您提供帮助"
+        },
+        vi: {
+          navExplore: "Khám phá",
+          navDiscover: "Tìm hiểu",
+          navResources: "Tài liệu",
+          navAbout: "Giới thiệu",
+          openForm: "Mở biểu mẫu",
+          learnMore: "Tìm hiểu thêm",
+          headline: "Thông tin bạn có thể tin cậy.",
+          accent: "Hướng dẫn bạn có thể sử dụng.",
+          description:
+            "Sollomy lấy thông tin trực tiếp từ các nguồn chính thức của chính phủ để bạn biết hỗ trợ nào hiện có và có phù hợp với mình hay không.",
+          benefitOfficialTitle: "Nguồn chính thức",
+          benefitOfficialText: "Trực tiếp từ trang chính phủ",
+          benefitClearTitle: "Dễ hiểu",
+          benefitClearText: "Giải thích rõ ràng, đơn giản",
+          benefitPersonalTitle: "Dành cho bạn",
+          benefitPersonalText: "Thông tin phù hợp với hoàn cảnh",
+          stepExplore: "Khám phá",
+          stepDiscover: "Tìm hiểu",
+          stepUnderstand: "Hiểu",
+          stepDecide: "Quyết định",
+          detailOfficial: "Thông tin chính thức",
+          detailEasy: "Dễ sử dụng",
+          detailSupport: "Luôn bên bạn"
+        },
+        ko: {
+          navExplore: "탐색",
+          navDiscover: "발견",
+          navResources: "자료",
+          navAbout: "소개",
+          openForm: "양식 열기",
+          learnMore: "자세히 보기",
+          headline: "믿을 수 있는 정보.",
+          accent: "실제로 도움이 되는 안내.",
+          description:
+            "Sollomy는 일본 정부의 공식 출처에서 정보를 직접 가져와 어떤 지원이 있고 본인에게 해당되는지 알려드립니다.",
+          benefitOfficialTitle: "공식 출처",
+          benefitOfficialText: "정부 사이트에서 직접 제공",
+          benefitClearTitle: "이해하기 쉬움",
+          benefitClearText: "쉬운 말로 명확하게 설명",
+          benefitPersonalTitle: "당신을 위해",
+          benefitPersonalText: "상황에 맞는 정보",
+          stepExplore: "탐색",
+          stepDiscover: "발견",
+          stepUnderstand: "이해",
+          stepDecide: "결정",
+          detailOfficial: "공식 정보",
+          detailEasy: "쉬운 사용",
+          detailSupport: "당신과 함께"
+        },
+        es: {
+          navExplore: "Explorar",
+          navDiscover: "Descubrir",
+          navResources: "Recursos",
+          navAbout: "Acerca de",
+          openForm: "Abrir formulario",
+          learnMore: "Más información",
+          headline: "Información en la que puedes confiar.",
+          accent: "Orientación que puedes utilizar.",
+          description:
+            "Sollomy obtiene información directamente de fuentes oficiales del gobierno para mostrarte qué ayudas existen y si se aplican a tu situación.",
+          benefitOfficialTitle: "Fuentes oficiales",
+          benefitOfficialText: "Directamente de sitios del gobierno",
+          benefitClearTitle: "Fácil de entender",
+          benefitClearText: "Explicaciones claras y sencillas",
+          benefitPersonalTitle: "Hecho para ti",
+          benefitPersonalText: "Información adaptada a tu situación",
+          stepExplore: "Explorar",
+          stepDiscover: "Descubrir",
+          stepUnderstand: "Entender",
+          stepDecide: "Decidir",
+          detailOfficial: "Información oficial",
+          detailEasy: "Fácil de usar",
+          detailSupport: "Aquí para ti"
+        },
+        pt: {
+          navExplore: "Explorar",
+          navDiscover: "Descobrir",
+          navResources: "Recursos",
+          navAbout: "Sobre",
+          openForm: "Abrir formulário",
+          learnMore: "Saiba mais",
+          headline: "Informação em que você pode confiar.",
+          accent: "Orientação que você pode usar.",
+          description:
+            "O Sollomy busca informações diretamente em fontes oficiais do governo para mostrar quais apoios existem e se eles se aplicam a você.",
+          benefitOfficialTitle: "Fontes oficiais",
+          benefitOfficialText: "Direto de sites do governo",
+          benefitClearTitle: "Fácil de entender",
+          benefitClearText: "Explicações claras e simples",
+          benefitPersonalTitle: "Feito para você",
+          benefitPersonalText: "Informação adequada à sua situação",
+          stepExplore: "Explorar",
+          stepDiscover: "Descobrir",
+          stepUnderstand: "Entender",
+          stepDecide: "Decidir",
+          detailOfficial: "Informação oficial",
+          detailEasy: "Fácil de usar",
+          detailSupport: "Aqui para você"
+        }
+      };
+
+      function setLanguage(requestedLanguage, savePreference = true) {
+        const language = translations[requestedLanguage] ? requestedLanguage : "en";
+        const copy = translations[language];
+
+        document.documentElement.lang = language;
+        document.documentElement.dataset.lang = language;
+        document.querySelector(".language-select").value = language;
+
+        document.querySelectorAll("[data-i18n]").forEach((element) => {
+          const translation = copy[element.dataset.i18n];
+          if (translation) element.textContent = translation;
+        });
+
+        if (savePreference) {
+          try {
+            localStorage.setItem("sollomy-language", language);
+          } catch {
+            // The selector still works if storage is unavailable.
+          }
+        }
+      }
+
+      document.querySelector(".language-select").addEventListener("change", (event) => {
+        setLanguage(event.target.value);
+      });
+
+      setLanguage(document.documentElement.dataset.lang, false);
+    </script>
+  </body>
 </html>
