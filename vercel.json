@@ -3,9 +3,9 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "www.sollo.my" }],
-      "destination": "https://sollo.my/:path*",
+      "destination": "https://sollo.my/$1",
       "permanent": true
     }
   ],
