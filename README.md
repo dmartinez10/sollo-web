@@ -1,6 +1,6 @@
 # sollo-web
 
-Landing page for [Sollomy](https://sollomy.com), a mobile app that helps people find Japanese government support programs.
+Landing page for [Sollo](https://sollomy.com), a mobile app that helps people find Japanese government support programs.
 
 Single static HTML page. No build step.
 
