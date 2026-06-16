@@ -1,0 +1,1321 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Official source links used by Sollomy."
+    />
+    <title>Sollomy | Official Sources</title>
+    <script>
+      (() => {
+        const supported = ["en", "ja", "zh", "vi", "ko", "es", "pt"];
+        let saved;
+        try {
+          saved = localStorage.getItem("sollomy-language");
+        } catch {
+          saved = null;
+        }
+        const browser = (navigator.language || "en").split("-")[0].toLowerCase();
+        const language = supported.includes(saved)
+          ? saved
+          : supported.includes(browser)
+            ? browser
+            : "en";
+        document.documentElement.lang = language;
+        document.documentElement.dataset.lang = language;
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Noto+Sans+JP:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --paper: #f7ebdd;
+        --paper-light: #fff8ee;
+        --ink: #17231d;
+        --muted: #5e665d;
+        --green: #596d49;
+        --green-dark: #405335;
+        --rust: #ad4d30;
+        --line: rgba(73, 63, 48, 0.24);
+        --shadow: 0 20px 60px rgba(63, 45, 28, 0.11);
+        --surface: rgba(255, 248, 238, 0.68);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at 16% 10%, rgba(255, 255, 255, 0.5), transparent 28rem),
+          linear-gradient(180deg, var(--paper) 0%, #f2e2d0 100%);
+        color: var(--ink);
+        font-family: "Noto Sans JP", sans-serif;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .site-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        min-height: 88px;
+        padding: 14px clamp(24px, 5vw, 76px);
+        border-bottom: 1px solid var(--line);
+        background: rgba(247, 235, 221, 0.88);
+        backdrop-filter: blur(14px);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        object-fit: cover;
+        box-shadow: 0 5px 18px rgba(23, 35, 29, 0.12);
+      }
+
+      .brand-name {
+        font-family: "Fraunces", serif;
+        font-size: clamp(1.65rem, 2.6vw, 2.25rem);
+        font-weight: 600;
+      }
+
+      .back-link {
+        color: var(--green-dark);
+        font-weight: 700;
+        text-decoration: none;
+        text-underline-offset: 6px;
+      }
+
+      .back-link:hover,
+      .back-link:focus-visible {
+        text-decoration: underline;
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .language-control {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+
+      .language-control svg {
+        position: absolute;
+        left: 17px;
+        width: 18px;
+        pointer-events: none;
+      }
+
+      .language-select {
+        min-height: 50px;
+        padding: 0 38px 0 46px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 248, 238, 0.64);
+        color: var(--ink);
+        font: inherit;
+        font-weight: 700;
+        appearance: none;
+        cursor: pointer;
+      }
+
+      main {
+        width: min(100% - 40px, 1040px);
+        margin: 0 auto;
+        padding: clamp(56px, 8vw, 96px) 0;
+      }
+
+      .hero {
+        display: grid;
+        gap: 24px;
+        max-width: 760px;
+      }
+
+      .eyebrow {
+        margin: 0;
+        color: var(--rust);
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-family: "Fraunces", serif;
+        font-size: clamp(3rem, 8vw, 5.4rem);
+        font-weight: 400;
+        letter-spacing: -0.04em;
+        line-height: 0.98;
+      }
+
+      .intro {
+        max-width: 640px;
+        margin: 0;
+        color: #343c36;
+        font-size: clamp(1rem, 1.8vw, 1.22rem);
+        line-height: 1.75;
+      }
+
+      .source-status {
+        display: grid;
+        margin-top: clamp(44px, 7vw, 76px);
+        gap: 18px;
+      }
+
+      .status-line {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: clamp(28px, 5vw, 44px);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface);
+        box-shadow: var(--shadow);
+      }
+
+      .status-line h2 {
+        margin: 0 0 12px;
+        font-family: "Fraunces", serif;
+        font-size: clamp(1.7rem, 3vw, 2.3rem);
+        font-weight: 600;
+      }
+
+      .status-line p,
+      .load-note {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+
+      .live-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        min-height: 38px;
+        padding: 0 14px;
+        border: 1px solid rgba(89, 109, 73, 0.28);
+        border-radius: 999px;
+        background: rgba(89, 109, 73, 0.12);
+        color: var(--green-dark);
+        font-size: 0.82rem;
+        font-weight: 800;
+      }
+
+      .live-pill::before {
+        content: "";
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #39885b;
+        box-shadow: 0 0 0 4px rgba(57, 136, 91, 0.12);
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .stat {
+        padding: 18px 20px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(255, 248, 238, 0.46);
+      }
+
+      .stat strong {
+        display: block;
+        margin-bottom: 4px;
+        font-family: "Fraunces", serif;
+        font-size: clamp(1.7rem, 3vw, 2.4rem);
+        font-weight: 600;
+        line-height: 1;
+      }
+
+      .stat span {
+        color: var(--muted);
+        font-size: 0.84rem;
+        font-weight: 700;
+      }
+
+      .source-tools {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 220px;
+        gap: 12px;
+        margin-top: 28px;
+      }
+
+      .source-tools input,
+      .source-tools select {
+        width: 100%;
+        min-height: 50px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 248, 238, 0.72);
+        color: var(--ink);
+        font: inherit;
+        font-weight: 650;
+      }
+
+      .source-tools input {
+        padding: 0 20px;
+      }
+
+      .source-tools select {
+        padding: 0 18px;
+      }
+
+      .source-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 22px;
+      }
+
+      .source-card {
+        display: grid;
+        gap: 16px;
+        min-height: 210px;
+        padding: 22px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(255, 248, 238, 0.62);
+      }
+
+      .source-card h3 {
+        margin: 0;
+        font-size: 1.04rem;
+        line-height: 1.45;
+      }
+
+      .source-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        min-height: 28px;
+        padding: 0 10px;
+        border: 1px solid rgba(89, 109, 73, 0.22);
+        border-radius: 999px;
+        color: var(--green-dark);
+        font-size: 0.74rem;
+        font-weight: 800;
+        text-transform: capitalize;
+      }
+
+      .source-counts {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .source-counts span {
+        padding: 12px;
+        border-radius: 8px;
+        background: rgba(89, 109, 73, 0.1);
+        color: var(--muted);
+        font-size: 0.82rem;
+        font-weight: 700;
+      }
+
+      .source-counts strong {
+        display: block;
+        color: var(--ink);
+        font-size: 1.25rem;
+        line-height: 1.1;
+      }
+
+      .official-link {
+        align-self: end;
+        color: var(--green-dark);
+        font-size: 0.9rem;
+        font-weight: 800;
+        overflow-wrap: anywhere;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 5px;
+      }
+
+      .document-dropdown {
+        border-top: 1px solid var(--line);
+        padding-top: 2px;
+      }
+
+      .document-dropdown summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 42px;
+        color: var(--green-dark);
+        font-size: 0.9rem;
+        font-weight: 800;
+        cursor: pointer;
+        list-style: none;
+      }
+
+      .document-dropdown summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .document-dropdown summary::after {
+        content: "+";
+        display: grid;
+        place-items: center;
+        flex: 0 0 auto;
+        width: 28px;
+        height: 28px;
+        border: 1px solid rgba(89, 109, 73, 0.28);
+        border-radius: 50%;
+        font-size: 1rem;
+        line-height: 1;
+      }
+
+      .document-dropdown[open] summary::after {
+        content: "-";
+      }
+
+      .document-list {
+        display: grid;
+        gap: 10px;
+        max-height: 360px;
+        overflow: auto;
+        padding: 8px 2px 2px;
+      }
+
+      .document-item {
+        display: grid;
+        gap: 8px;
+        padding: 12px;
+        border-radius: 8px;
+        background: rgba(89, 109, 73, 0.08);
+      }
+
+      .document-item a {
+        color: var(--green-dark);
+        font-size: 0.9rem;
+        font-weight: 800;
+        overflow-wrap: anywhere;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 4px;
+      }
+
+      .document-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .document-tags .tag {
+        min-height: 24px;
+        font-size: 0.68rem;
+      }
+
+      .empty-state {
+        display: none;
+        margin-top: 22px;
+        padding: 28px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(255, 248, 238, 0.5);
+        color: var(--muted);
+        line-height: 1.65;
+      }
+
+      .empty-state.is-visible {
+        display: block;
+      }
+
+      @media (max-width: 760px) {
+        .site-header {
+          align-items: flex-start;
+          flex-direction: column;
+          padding: 20px 28px;
+        }
+
+        .header-actions {
+          width: 100%;
+          flex-wrap: wrap;
+          justify-content: space-between;
+        }
+
+        .stats,
+        .source-tools,
+        .source-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Sollomy home">
+        <img
+          class="brand-mark"
+          src="assets/sollomy-logo.png"
+          alt=""
+          width="56"
+          height="56"
+        />
+        <span class="brand-name">Sollomy</span>
+      </a>
+      <div class="header-actions">
+        <a class="back-link" href="index.html" data-i18n="backHome">Back to home</a>
+        <label class="language-control">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" />
+          </svg>
+          <select class="language-select" aria-label="Language" data-i18n-label="languageLabel">
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+            <option value="zh">中文</option>
+            <option value="vi">Tiếng Việt</option>
+            <option value="ko">한국어</option>
+            <option value="es">Español</option>
+            <option value="pt">Português</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow" data-i18n="eyebrow">Official sources</p>
+        <h1 id="page-title" data-i18n="headline">Source links you can check directly.</h1>
+        <p class="intro" data-i18n="intro">
+          Sollomy uses official public information wherever possible. This page
+          updates from the source list automatically and keeps visitors here
+          while showing the source websites directly.
+        </p>
+      </section>
+
+      <section class="source-status" aria-labelledby="sheet-title">
+        <div class="status-line">
+          <div>
+            <h2 id="sheet-title" data-i18n="directoryTitle">Live source directory</h2>
+            <p id="load-status" data-i18n="loadingStatus">
+              Loading the latest source list from the working spreadsheet.
+            </p>
+          </div>
+          <span class="live-pill" id="updated-label" data-i18n="autoUpdating">Auto updating</span>
+        </div>
+
+        <div class="stats" aria-label="Source summary">
+          <div class="stat">
+            <strong id="total-sources">0</strong>
+            <span data-i18n="officialSources">official sources</span>
+          </div>
+          <div class="stat">
+            <strong id="total-documents">0</strong>
+            <span data-i18n="documentsReviewed">documents reviewed</span>
+          </div>
+          <div class="stat">
+            <strong id="total-pdfs">0</strong>
+            <span data-i18n="pdfDocuments">PDF documents</span>
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="Browse official sources" data-i18n-label="browseLabel">
+        <div class="source-tools">
+          <input
+            id="source-search"
+            type="search"
+            placeholder="Search agency, domain, jurisdiction"
+            aria-label="Search sources"
+            data-i18n-placeholder="searchPlaceholder"
+            data-i18n-label="searchLabel"
+            autocomplete="off"
+          />
+          <select id="jurisdiction-filter" aria-label="Filter by jurisdiction" data-i18n-label="filterLabel">
+            <option value="">All jurisdictions</option>
+          </select>
+        </div>
+        <p class="load-note" id="result-count" data-i18n="loadingSources">Loading sources...</p>
+        <div class="source-grid" id="source-grid"></div>
+        <p class="empty-state" id="empty-state" data-i18n="emptyState">
+          No sources match this search yet. Try a different agency, domain, or
+          jurisdiction.
+        </p>
+      </section>
+
+    </main>
+
+    <script src="assets/sources-data.js"></script>
+    <script>
+      const SPREADSHEET_ID = "1tsp7pG4mtFUtlBb44ToD5VKCyUPFVFjLPKWh9gEE8h8";
+      const SOURCES_SHEET_ID = "2085183916";
+      const DOCUMENTS_SHEET_ID = "922025042";
+      const REFRESH_INTERVAL_MS = 10 * 60 * 1000;
+      const translations = {
+        en: {
+          title: "Sollomy | Official Sources",
+          languageLabel: "Language",
+          backHome: "Back to home",
+          eyebrow: "Official sources",
+          headline: "Source links you can check directly.",
+          intro: "Sollomy uses official public information wherever possible. This page updates from the source list automatically and keeps visitors here while showing the source websites directly.",
+          directoryTitle: "Live source directory",
+          loadingStatus: "Loading the latest source list from the working spreadsheet.",
+          autoUpdating: "Auto updating",
+          officialSources: "official sources",
+          documentsReviewed: "documents reviewed",
+          pdfDocuments: "PDF documents",
+          browseLabel: "Browse official sources",
+          searchPlaceholder: "Search agency, domain, jurisdiction",
+          searchLabel: "Search sources",
+          filterLabel: "Filter by jurisdiction",
+          allJurisdictions: "All jurisdictions",
+          loadingSources: "Loading sources...",
+          emptyState: "No sources match this search yet. Try a different agency, domain, or jurisdiction.",
+          documentLinks: "{count} document links",
+          linksShown: "{shown} links shown of {tracked} tracked documents",
+          linksNotLoaded: "{tracked} tracked documents, links not loaded yet",
+          noDocuments: "No associated documents yet",
+          resultCount: "{visible} of {total} sources shown, {documents} document links available",
+          loadedStatus: "Showing the latest source list from the working spreadsheet.",
+          updated: "Updated {time}",
+          savedList: "Showing the current saved source list. Live updates will resume when the spreadsheet is shared publicly or published to the web.",
+          loadFailed: "The source list could not be loaded. Make sure the spreadsheet is shared publicly or published to the web.",
+          updatePaused: "Update paused"
+        },
+        ja: {
+          title: "Sollomy | 公式ソース",
+          languageLabel: "言語",
+          backHome: "ホームに戻る",
+          eyebrow: "公式ソース",
+          headline: "自分で確認できる情報源リンク。",
+          intro: "Sollomyは、できる限り公式の公開情報を使用します。このページはソース一覧から自動的に更新され、訪問者をページ内に留めたまま公式サイトへのリンクを表示します。",
+          directoryTitle: "ライブソース一覧",
+          loadingStatus: "作業用スプレッドシートから最新のソース一覧を読み込んでいます。",
+          autoUpdating: "自動更新",
+          officialSources: "公式ソース",
+          documentsReviewed: "確認済み文書",
+          pdfDocuments: "PDF文書",
+          browseLabel: "公式ソースを見る",
+          searchPlaceholder: "機関名、ドメイン、管轄で検索",
+          searchLabel: "ソースを検索",
+          filterLabel: "管轄で絞り込み",
+          allJurisdictions: "すべての管轄",
+          loadingSources: "ソースを読み込み中...",
+          emptyState: "一致するソースがありません。別の機関名、ドメイン、管轄で試してください。",
+          documentLinks: "{count}件の文書リンク",
+          linksShown: "{tracked}件中{shown}件のリンクを表示",
+          linksNotLoaded: "{tracked}件の追跡文書、リンクは未読み込み",
+          noDocuments: "関連文書はまだありません",
+          resultCount: "{total}件中{visible}件のソースを表示、{documents}件の文書リンクがあります",
+          loadedStatus: "作業用スプレッドシートから最新のソース一覧を表示しています。",
+          updated: "{time}に更新",
+          savedList: "保存済みのソース一覧を表示しています。スプレッドシートが一般公開またはウェブ公開されるとライブ更新が再開します。",
+          loadFailed: "ソース一覧を読み込めませんでした。スプレッドシートが一般公開またはウェブ公開されているか確認してください。",
+          updatePaused: "更新停止中"
+        },
+        zh: {
+          title: "Sollomy | 官方来源",
+          languageLabel: "语言",
+          backHome: "返回首页",
+          eyebrow: "官方来源",
+          headline: "可直接核查的来源链接。",
+          intro: "Sollomy 尽可能使用官方公开信息。本页会从来源清单自动更新，并让访客留在本站查看官方网站链接。",
+          directoryTitle: "实时来源目录",
+          loadingStatus: "正在从工作电子表格加载最新来源列表。",
+          autoUpdating: "自动更新",
+          officialSources: "官方来源",
+          documentsReviewed: "已审核文件",
+          pdfDocuments: "PDF 文件",
+          browseLabel: "浏览官方来源",
+          searchPlaceholder: "搜索机构、域名、辖区",
+          searchLabel: "搜索来源",
+          filterLabel: "按辖区筛选",
+          allJurisdictions: "所有辖区",
+          loadingSources: "正在加载来源...",
+          emptyState: "没有符合搜索条件的来源。请尝试其他机构、域名或辖区。",
+          documentLinks: "{count} 个文件链接",
+          linksShown: "显示 {tracked} 个已跟踪文件中的 {shown} 个链接",
+          linksNotLoaded: "{tracked} 个已跟踪文件，链接尚未加载",
+          noDocuments: "暂无相关文件",
+          resultCount: "显示 {total} 个来源中的 {visible} 个，提供 {documents} 个文件链接",
+          loadedStatus: "正在显示工作电子表格中的最新来源列表。",
+          updated: "已更新 {time}",
+          savedList: "正在显示当前保存的来源列表。电子表格公开或发布到网页后将恢复实时更新。",
+          loadFailed: "无法加载来源列表。请确认电子表格已公开共享或发布到网页。",
+          updatePaused: "更新已暂停"
+        },
+        vi: {
+          title: "Sollomy | Nguồn chính thức",
+          languageLabel: "Ngôn ngữ",
+          backHome: "Về trang chủ",
+          eyebrow: "Nguồn chính thức",
+          headline: "Các liên kết nguồn bạn có thể kiểm tra trực tiếp.",
+          intro: "Sollomy dùng thông tin công khai chính thức khi có thể. Trang này tự động cập nhật từ danh sách nguồn và giữ người xem ở đây khi hiển thị liên kết đến các trang chính thức.",
+          directoryTitle: "Danh mục nguồn trực tiếp",
+          loadingStatus: "Đang tải danh sách nguồn mới nhất từ bảng tính làm việc.",
+          autoUpdating: "Tự động cập nhật",
+          officialSources: "nguồn chính thức",
+          documentsReviewed: "tài liệu đã xem xét",
+          pdfDocuments: "tài liệu PDF",
+          browseLabel: "Duyệt nguồn chính thức",
+          searchPlaceholder: "Tìm cơ quan, tên miền, khu vực",
+          searchLabel: "Tìm nguồn",
+          filterLabel: "Lọc theo khu vực",
+          allJurisdictions: "Tất cả khu vực",
+          loadingSources: "Đang tải nguồn...",
+          emptyState: "Chưa có nguồn nào khớp với tìm kiếm này. Hãy thử cơ quan, tên miền hoặc khu vực khác.",
+          documentLinks: "{count} liên kết tài liệu",
+          linksShown: "Hiển thị {shown} trong {tracked} tài liệu được theo dõi",
+          linksNotLoaded: "{tracked} tài liệu được theo dõi, liên kết chưa tải",
+          noDocuments: "Chưa có tài liệu liên quan",
+          resultCount: "Đang hiển thị {visible} trong {total} nguồn, có {documents} liên kết tài liệu",
+          loadedStatus: "Đang hiển thị danh sách nguồn mới nhất từ bảng tính làm việc.",
+          updated: "Đã cập nhật {time}",
+          savedList: "Đang hiển thị danh sách nguồn đã lưu. Cập nhật trực tiếp sẽ tiếp tục khi bảng tính được chia sẻ công khai hoặc xuất bản lên web.",
+          loadFailed: "Không tải được danh sách nguồn. Hãy đảm bảo bảng tính được chia sẻ công khai hoặc xuất bản lên web.",
+          updatePaused: "Đã tạm dừng cập nhật"
+        },
+        ko: {
+          title: "Sollomy | 공식 출처",
+          languageLabel: "언어",
+          backHome: "홈으로 돌아가기",
+          eyebrow: "공식 출처",
+          headline: "직접 확인할 수 있는 출처 링크.",
+          intro: "Sollomy는 가능한 한 공식 공개 정보를 사용합니다. 이 페이지는 출처 목록에서 자동으로 업데이트되며 방문자가 이곳에서 공식 웹사이트 링크를 확인할 수 있게 합니다.",
+          directoryTitle: "실시간 출처 목록",
+          loadingStatus: "작업용 스프레드시트에서 최신 출처 목록을 불러오는 중입니다.",
+          autoUpdating: "자동 업데이트",
+          officialSources: "공식 출처",
+          documentsReviewed: "검토한 문서",
+          pdfDocuments: "PDF 문서",
+          browseLabel: "공식 출처 둘러보기",
+          searchPlaceholder: "기관, 도메인, 관할 검색",
+          searchLabel: "출처 검색",
+          filterLabel: "관할로 필터",
+          allJurisdictions: "모든 관할",
+          loadingSources: "출처를 불러오는 중...",
+          emptyState: "검색과 일치하는 출처가 없습니다. 다른 기관, 도메인 또는 관할을 시도해 보세요.",
+          documentLinks: "문서 링크 {count}개",
+          linksShown: "추적 문서 {tracked}개 중 링크 {shown}개 표시",
+          linksNotLoaded: "추적 문서 {tracked}개, 링크는 아직 로드되지 않음",
+          noDocuments: "아직 관련 문서가 없습니다",
+          resultCount: "출처 {total}개 중 {visible}개 표시, 문서 링크 {documents}개 사용 가능",
+          loadedStatus: "작업용 스프레드시트의 최신 출처 목록을 표시하고 있습니다.",
+          updated: "{time} 업데이트됨",
+          savedList: "현재 저장된 출처 목록을 표시하고 있습니다. 스프레드시트가 공개 공유되거나 웹에 게시되면 실시간 업데이트가 재개됩니다.",
+          loadFailed: "출처 목록을 불러올 수 없습니다. 스프레드시트가 공개 공유되었거나 웹에 게시되었는지 확인하세요.",
+          updatePaused: "업데이트 일시 중지"
+        },
+        es: {
+          title: "Sollomy | Fuentes oficiales",
+          languageLabel: "Idioma",
+          backHome: "Volver al inicio",
+          eyebrow: "Fuentes oficiales",
+          headline: "Enlaces de fuentes que puedes revisar directamente.",
+          intro: "Sollomy usa información pública oficial siempre que sea posible. Esta página se actualiza automáticamente desde la lista de fuentes y mantiene a las personas aquí mientras muestra los sitios oficiales.",
+          directoryTitle: "Directorio de fuentes en vivo",
+          loadingStatus: "Cargando la lista de fuentes más reciente desde la hoja de trabajo.",
+          autoUpdating: "Actualización automática",
+          officialSources: "fuentes oficiales",
+          documentsReviewed: "documentos revisados",
+          pdfDocuments: "documentos PDF",
+          browseLabel: "Explorar fuentes oficiales",
+          searchPlaceholder: "Buscar agencia, dominio, jurisdicción",
+          searchLabel: "Buscar fuentes",
+          filterLabel: "Filtrar por jurisdicción",
+          allJurisdictions: "Todas las jurisdicciones",
+          loadingSources: "Cargando fuentes...",
+          emptyState: "Ninguna fuente coincide con esta búsqueda. Prueba con otra agencia, dominio o jurisdicción.",
+          documentLinks: "{count} enlaces de documentos",
+          linksShown: "{shown} enlaces mostrados de {tracked} documentos rastreados",
+          linksNotLoaded: "{tracked} documentos rastreados, enlaces aún no cargados",
+          noDocuments: "Aún no hay documentos asociados",
+          resultCount: "{visible} de {total} fuentes mostradas, {documents} enlaces de documentos disponibles",
+          loadedStatus: "Mostrando la lista de fuentes más reciente desde la hoja de trabajo.",
+          updated: "Actualizado {time}",
+          savedList: "Mostrando la lista de fuentes guardada. Las actualizaciones en vivo se reanudarán cuando la hoja se comparta públicamente o se publique en la web.",
+          loadFailed: "No se pudo cargar la lista de fuentes. Asegúrate de que la hoja esté compartida públicamente o publicada en la web.",
+          updatePaused: "Actualización pausada"
+        },
+        pt: {
+          title: "Sollomy | Fontes oficiais",
+          languageLabel: "Idioma",
+          backHome: "Voltar para início",
+          eyebrow: "Fontes oficiais",
+          headline: "Links de fontes que você pode verificar diretamente.",
+          intro: "A Sollomy usa informações públicas oficiais sempre que possível. Esta página é atualizada automaticamente pela lista de fontes e mantém visitantes aqui enquanto mostra os sites oficiais.",
+          directoryTitle: "Diretório de fontes ao vivo",
+          loadingStatus: "Carregando a lista de fontes mais recente da planilha de trabalho.",
+          autoUpdating: "Atualização automática",
+          officialSources: "fontes oficiais",
+          documentsReviewed: "documentos revisados",
+          pdfDocuments: "documentos PDF",
+          browseLabel: "Ver fontes oficiais",
+          searchPlaceholder: "Buscar órgão, domínio, jurisdição",
+          searchLabel: "Buscar fontes",
+          filterLabel: "Filtrar por jurisdição",
+          allJurisdictions: "Todas as jurisdições",
+          loadingSources: "Carregando fontes...",
+          emptyState: "Nenhuma fonte corresponde a esta busca. Tente outro órgão, domínio ou jurisdição.",
+          documentLinks: "{count} links de documentos",
+          linksShown: "{shown} links exibidos de {tracked} documentos rastreados",
+          linksNotLoaded: "{tracked} documentos rastreados, links ainda não carregados",
+          noDocuments: "Ainda não há documentos associados",
+          resultCount: "{visible} de {total} fontes exibidas, {documents} links de documentos disponíveis",
+          loadedStatus: "Mostrando a lista de fontes mais recente da planilha de trabalho.",
+          updated: "Atualizado {time}",
+          savedList: "Mostrando a lista de fontes salva. As atualizações ao vivo serão retomadas quando a planilha for compartilhada publicamente ou publicada na web.",
+          loadFailed: "Não foi possível carregar a lista de fontes. Verifique se a planilha está compartilhada publicamente ou publicada na web.",
+          updatePaused: "Atualização pausada"
+        }
+      };
+      const FALLBACK_SOURCES = [
+        { id: "1", agency: "日本年金機構 / Japan Pension Service", jurisdiction: "national", orgType: "special_corporation", domain: "www.nenkin.go.jp", baseUrl: "https://www.nenkin.go.jp", documents: 160, pdfs: 2 },
+        { id: "8", agency: "厚生労働省 / Ministry of Health, Labour and Welfare (MHLW)", jurisdiction: "national", orgType: "ministry", domain: "www.mhlw.go.jp", baseUrl: "https://www.mhlw.go.jp", documents: 26, pdfs: 9 },
+        { id: "11", agency: "新宿区 / Shinjuku City", jurisdiction: "city", orgType: "municipal", domain: "www.city.shinjuku.lg.jp", baseUrl: "https://www.city.shinjuku.lg.jp", documents: 16, pdfs: 5 },
+        { id: "12", agency: "渋谷区 / Shibuya City", jurisdiction: "city", orgType: "municipal", domain: "www.city.shibuya.tokyo.jp", baseUrl: "https://www.city.shibuya.tokyo.jp", documents: 13, pdfs: 3 },
+        { id: "13", agency: "港区 / Minato City", jurisdiction: "city", orgType: "municipal", domain: "www.city.minato.tokyo.jp", baseUrl: "https://www.city.minato.tokyo.jp", documents: 23, pdfs: 11 },
+        { id: "14", agency: "世田谷区 / Setagaya City", jurisdiction: "city", orgType: "municipal", domain: "www.city.setagaya.lg.jp", baseUrl: "https://www.city.setagaya.lg.jp", documents: 11, pdfs: 2 },
+        { id: "15", agency: "江東区 / Koto City", jurisdiction: "city", orgType: "municipal", domain: "www.city.koto.lg.jp", baseUrl: "https://www.city.koto.lg.jp", documents: 16, pdfs: 5 },
+        { id: "16", agency: "厚生労働省 ハローワーク / Hello Work (MHLW Employment Service)", jurisdiction: "national", orgType: "ministry", domain: "www.hellowork.mhlw.go.jp", baseUrl: "https://www.hellowork.mhlw.go.jp", documents: 8, pdfs: 0 },
+        { id: "20", agency: "国税庁 / National Tax Agency (NTA)", jurisdiction: "national", orgType: "agency", domain: "www.nta.go.jp", baseUrl: "https://www.nta.go.jp", documents: 5, pdfs: 0 },
+        { id: "21", agency: "総務省 / Ministry of Internal Affairs and Communications (MIC)", jurisdiction: "national", orgType: "ministry", domain: "www.soumu.go.jp", baseUrl: "https://www.soumu.go.jp", documents: 2, pdfs: 1 },
+        { id: "23", agency: "厚生労働省 / MHLW (corona-support portal)", jurisdiction: "national", orgType: "ministry", domain: "corona-support.mhlw.go.jp", baseUrl: "https://corona-support.mhlw.go.jp", documents: 1, pdfs: 0 },
+        { id: "24", agency: "法務省 / Ministry of Justice", jurisdiction: "national", orgType: "ministry", domain: "www.moj.go.jp", baseUrl: "https://www.moj.go.jp/isa/", documents: 8, pdfs: 2 },
+        { id: "26", agency: "こども家庭庁 / Children and Families Agency (CFA)", jurisdiction: "national", orgType: "agency", domain: "www.cfa.go.jp", baseUrl: "https://www.cfa.go.jp", documents: 4, pdfs: 1 },
+        { id: "28", agency: "厚生労働省 こころの耳 / MHLW Kokoro-no-Mimi (workers' mental health portal)", jurisdiction: "national", orgType: "ministry", domain: "kokoro.mhlw.go.jp", baseUrl: "https://kokoro.mhlw.go.jp", documents: 1, pdfs: 0 },
+        { id: "65", agency: "江戸川区 / Edogawa City", jurisdiction: "city", orgType: "municipal", domain: "www.city.edogawa.tokyo.jp", baseUrl: "https://www.city.edogawa.tokyo.jp", documents: 2, pdfs: 0 },
+        { id: "66", agency: "足立区 / Adachi City", jurisdiction: "city", orgType: "municipal", domain: "www.city.adachi.tokyo.jp", baseUrl: "https://www.city.adachi.tokyo.jp", documents: 2, pdfs: 0 },
+        { id: "67", agency: "豊島区 / Toshima City", jurisdiction: "city", orgType: "municipal", domain: "www.city.toshima.lg.jp", baseUrl: "https://www.city.toshima.lg.jp", documents: 2, pdfs: 0 },
+        { id: "68", agency: "北区 / Kita City", jurisdiction: "city", orgType: "municipal", domain: "www.city.kita.lg.jp", baseUrl: "https://www.city.kita.lg.jp", documents: 2, pdfs: 0 },
+        { id: "69", agency: "板橋区 / Itabashi City", jurisdiction: "city", orgType: "municipal", domain: "www.city.itabashi.tokyo.jp", baseUrl: "https://www.city.itabashi.tokyo.jp", documents: 2, pdfs: 0 },
+        { id: "70", agency: "台東区 / Taito City", jurisdiction: "city", orgType: "municipal", domain: "www.city.taito.lg.jp", baseUrl: "https://www.city.taito.lg.jp", documents: 4, pdfs: 0 },
+        { id: "71", agency: "デジタル庁 / Digital Agency", jurisdiction: "national", orgType: "agency", domain: "www.digital.go.jp", baseUrl: "https://www.digital.go.jp", documents: 1, pdfs: 0 },
+        { id: "72", agency: "総務省消防庁 / Fire and Disaster Management Agency (FDMA)", jurisdiction: "national", orgType: "agency", domain: "www.fdma.go.jp", baseUrl: "https://www.fdma.go.jp", documents: 1, pdfs: 0 },
+        { id: "73", agency: "内閣府 男女共同参画局 / Gender Equality Bureau, Cabinet Office", jurisdiction: "national", orgType: "ministry", domain: "www.gender.go.jp", baseUrl: "https://www.gender.go.jp", documents: 3, pdfs: 0 },
+        { id: "75", agency: "国土交通省 / Ministry of Land, Infrastructure, Transport and Tourism (MLIT)", jurisdiction: "national", orgType: "ministry", domain: "www.mlit.go.jp", baseUrl: "https://www.mlit.go.jp", documents: 2, pdfs: 1 }
+      ];
+      const FALLBACK_DOCUMENTS = [
+        { id: "1", sourceId: "1", agency: "日本年金機構 / Japan Pension Service", docType: "page", sourceUrl: "https://www.nenkin.go.jp/service/kokunen/menjo/20150428.html", languages: "en|ja", firstSeen: "2026-06-02", lastSeen: "2026-06-02" },
+        { id: "2", sourceId: "1", agency: "日本年金機構 / Japan Pension Service", docType: "page", sourceUrl: "https://www.nenkin.go.jp/tokusetsu/taishoku_menjo.html", languages: "ja", firstSeen: "2026-06-02", lastSeen: "2026-06-02" },
+        { id: "13", sourceId: "1", agency: "日本年金機構 / Japan Pension Service", docType: "page", sourceUrl: "https://www.nenkin.go.jp/international/english/index.html", languages: "en", firstSeen: "2026-06-02", lastSeen: "2026-06-02" },
+        { id: "194", sourceId: "8", agency: "厚生労働省 / Ministry of Health, Labour and Welfare (MHLW)", docType: "page", sourceUrl: "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/iryouhoken01/index.html", languages: "ja", firstSeen: "2026-06-03", lastSeen: "2026-06-03" },
+        { id: "210", sourceId: "8", agency: "厚生労働省 / Ministry of Health, Labour and Welfare (MHLW)", docType: "flier", sourceUrl: "https://www.mhlw.go.jp/content/11600000/000951119.pdf", languages: "en|ja", firstSeen: "2026-06-03", lastSeen: "2026-06-03" },
+        { id: "267", sourceId: "11", agency: "新宿区 / Shinjuku City", docType: "page", sourceUrl: "https://www.city.shinjuku.lg.jp/fukushi/index04_02.html", languages: "ja", firstSeen: "2026-06-04", lastSeen: "2026-06-05" },
+        { id: "328", sourceId: "11", agency: "新宿区 / Shinjuku City", docType: "page", sourceUrl: "https://www.foreign.city.shinjuku.lg.jp/jp/japanese/", languages: "en|ja|ko|zh-Hans", firstSeen: "2026-06-05", lastSeen: "2026-06-05" },
+        { id: "279", sourceId: "12", agency: "渋谷区 / Shibuya City", docType: "page", sourceUrl: "https://www.city.shibuya.tokyo.jp/kenko/seikatsu-fukushi/kurashi-sodan/", languages: "ja", firstSeen: "2026-06-04", lastSeen: "2026-06-05" },
+        { id: "287", sourceId: "12", agency: "渋谷区 / Shibuya City", docType: "flier", sourceUrl: "https://files.city.shibuya.tokyo.jp/assets/12995aba8b194961be709ba879857f70/3827a925372047f2894518f31a7f106c/sodai-jap.pdf", languages: "en|ja|ko|zh-Hant", firstSeen: "2026-06-04", lastSeen: "2026-06-05" },
+        { id: "289", sourceId: "13", agency: "港区 / Minato City", docType: "page", sourceUrl: "https://www.city.minato.tokyo.jp/jiritsusien/seikatukonnkyuusyajiritusien.html", languages: "ja", firstSeen: "2026-06-04", lastSeen: "2026-06-05" },
+        { id: "298", sourceId: "13", agency: "港区 / Minato City", docType: "page", sourceUrl: "https://www.city.minato.tokyo.jp/easyjp/welfaresystem/poverty.html", languages: "ja-x-easy", firstSeen: "2026-06-04", lastSeen: "2026-06-05" },
+        { id: "301", sourceId: "14", agency: "世田谷区 / Setagaya City", docType: "page", sourceUrl: "https://www.city.setagaya.lg.jp/02412/2962.html", languages: "ja", firstSeen: "2026-06-04", lastSeen: "2026-06-05" },
+        { id: "304", sourceId: "14", agency: "世田谷区 / Setagaya City", docType: "flier", sourceUrl: "https://www.city.setagaya.lg.jp/documents/2958/seikatsuhogonoshiori_202408.pdf", languages: "ja", firstSeen: "2026-06-04", lastSeen: "2026-06-05" },
+        { id: "307", sourceId: "15", agency: "江東区 / Koto City", docType: "page", sourceUrl: "https://www.city.koto.lg.jp/fukushi/sekatsu/jiritsushien/index.html", languages: "ja", firstSeen: "2026-06-04", lastSeen: "2026-06-05" },
+        { id: "309", sourceId: "15", agency: "江東区 / Koto City", docType: "flier", sourceUrl: "https://www.city.koto.lg.jp/250251/kurashi/sodan/sekatsu/documents/jiritsusoudan.pdf", languages: "ja", firstSeen: "2026-06-04", lastSeen: "2026-06-05" },
+        { id: "201", sourceId: "16", agency: "厚生労働省 ハローワーク / Hello Work (MHLW Employment Service)", docType: "page", sourceUrl: "https://www.hellowork.mhlw.go.jp/insurance/insurance_guide.html", languages: "ja", firstSeen: "2026-06-03", lastSeen: "2026-06-03" },
+        { id: "202", sourceId: "16", agency: "厚生労働省 ハローワーク / Hello Work (MHLW Employment Service)", docType: "page", sourceUrl: "https://www.hellowork.mhlw.go.jp/insurance/insurance_basicbenefit.html", languages: "ja", firstSeen: "2026-06-03", lastSeen: "2026-06-03" },
+        { id: "231", sourceId: "20", agency: "国税庁 / National Tax Agency (NTA)", docType: "page", sourceUrl: "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1910.htm", languages: "ja", firstSeen: "2026-06-03", lastSeen: "2026-06-03" },
+        { id: "232", sourceId: "20", agency: "国税庁 / National Tax Agency (NTA)", docType: "page", sourceUrl: "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm", languages: "ja", firstSeen: "2026-06-03", lastSeen: "2026-06-03" },
+        { id: "236", sourceId: "21", agency: "総務省 / Ministry of Internal Affairs and Communications (MIC)", docType: "page", sourceUrl: "https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/individual-inhabitant-tax.html", languages: "ja", firstSeen: "2026-06-03", lastSeen: "2026-06-03" },
+        { id: "237", sourceId: "21", agency: "総務省 / Ministry of Internal Affairs and Communications (MIC)", docType: "flier", sourceUrl: "https://www.soumu.go.jp/main_content/000679117.pdf", languages: "en|ja|pt|vi|zh-Hans", firstSeen: "2026-06-03", lastSeen: "2026-06-03" },
+        { id: "244", sourceId: "23", agency: "厚生労働省 / MHLW (corona-support portal)", docType: "page", sourceUrl: "https://corona-support.mhlw.go.jp/jukyokakuhokyufukin/index.html", languages: "en|ja", firstSeen: "2026-06-03", lastSeen: "2026-06-03" },
+        { id: "252", sourceId: "24", agency: "法務省 / Ministry of Justice", docType: "page", sourceUrl: "https://www.moj.go.jp/isa/applications/index.html", languages: "ja", firstSeen: "2026-06-04", lastSeen: "2026-06-04" },
+        { id: "799", sourceId: "24", agency: "法務省 / Ministry of Justice", docType: "flier", sourceUrl: "https://www.moj.go.jp/MINJI/pdf/pamphlet.pdf", languages: "ja", firstSeen: "2026-06-15", lastSeen: "2026-06-15" },
+        { id: "258", sourceId: "26", agency: "こども家庭庁 / Children and Families Agency (CFA)", docType: "page", sourceUrl: "https://www.cfa.go.jp/policies/hitori-oya", languages: "ja", firstSeen: "2026-06-04", lastSeen: "2026-06-04" },
+        { id: "260", sourceId: "26", agency: "こども家庭庁 / Children and Families Agency (CFA)", docType: "flier", sourceUrl: "https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/71de338f-5ed2-4c95-9848-3fd387d0b4d7/a4e6f323/20260408_policies_hitori-oya_fuyou-teate_19.pdf", languages: "ja", firstSeen: "2026-06-04", lastSeen: "2026-06-04" },
+        { id: "266", sourceId: "28", agency: "厚生労働省 こころの耳 / MHLW Kokoro-no-Mimi (workers' mental health portal)", docType: "page", sourceUrl: "https://kokoro.mhlw.go.jp/selfcare_en/", languages: "en", firstSeen: "2026-06-04", lastSeen: "2026-06-04" },
+        { id: "775", sourceId: "65", agency: "江戸川区 / Edogawa City", docType: "page", sourceUrl: "https://www.city.edogawa.tokyo.jp/e053/kurashi/iryohoken/kokuho/shikaku/hokenryoukeigen.html", languages: "ja", firstSeen: "2026-06-15", lastSeen: "2026-06-15" },
+        { id: "776", sourceId: "65", agency: "江戸川区 / Edogawa City", docType: "page", sourceUrl: "https://www.city.edogawa.tokyo.jp/foreign/index.html", languages: "ja", firstSeen: "2026-06-15", lastSeen: "2026-06-15" },
+        { id: "777", sourceId: "66", agency: "足立区 / Adachi City", docType: "page", sourceUrl: "https://www.city.adachi.tokyo.jp/kokuho/kurashi/hoken/hijihatsuteki.html", languages: "ja", firstSeen: "2026-06-15", lastSeen: "2026-06-15" },
+        { id: "778", sourceId: "66", agency: "足立区 / Adachi City", docType: "page", sourceUrl: "https://www.city.adachi.tokyo.jp/foreign/index.html", languages: "ja", firstSeen: "2026-06-15", lastSeen: "2026-06-15" },
+        { id: "779", sourceId: "67", agency: "豊島区 / Toshima City", docType: "page", sourceUrl: "https://www.city.toshima.lg.jp/109/tetsuzuki/nenkin/kenkohoken/hokenryo/018792.html", languages: "ja", firstSeen: "2026-06-15", lastSeen: "2026-06-15" },
+        { id: "780", sourceId: "67", agency: "豊島区 / Toshima City", docType: "page", sourceUrl: "https://www.city.toshima.lg.jp/info/index.html", languages: "en|ja|ko|zh-Hans", firstSeen: "2026-06-15", lastSeen: "2026-06-15" },
+        { id: "784", sourceId: "68", agency: "北区 / Kita City", docType: "page", sourceUrl: "https://www.city.kita.lg.jp/living/insurance-pension/1001703/1001723/1001733/index.html", languages: "ja", firstSeen: "2026-06-15", lastSeen: "2026-06-15" },
+        { id: "785", sourceId: "68", agency: "北区 / Kita City", docType: "page", sourceUrl: "https://www.city.kita.lg.jp/living/diversity/index.html", languages: "ja", firstSeen: "2026-06-15", lastSeen: "2026-06-15" },
+        { id: "786", sourceId: "69", agency: "板橋区 / Itabashi City", docType: "page", sourceUrl: "https://www.city.itabashi.tokyo.jp/kenko/kokuho/kokuho/hokenryo/1003138.html", languages: "ja", firstSeen: "2026-06-15", lastSeen: "2026-06-15" },
+        { id: "787", sourceId: "69", agency: "板橋区 / Itabashi City", docType: "page", sourceUrl: "https://www.city.itabashi.tokyo.jp/tetsuduki/foreigner/index.html", languages: "ja", firstSeen: "2026-06-15", lastSeen: "2026-06-15" },
+        { id: "788", sourceId: "70", agency: "台東区 / Taito City", docType: "page", sourceUrl: "https://www.city.taito.lg.jp/kurashi/zeikin/kokuminkenkohoken/hokenryou/20130605110058881.html", languages: "ja", firstSeen: "2026-06-15", lastSeen: "2026-06-15" },
+        { id: "790", sourceId: "70", agency: "台東区 / Taito City", docType: "page", sourceUrl: "https://www.city.taito.lg.jp/kurashi/foreigner/jigyoannai/kodomonihongo.html", languages: "ja", firstSeen: "2026-06-15", lastSeen: "2026-06-15" },
+        { id: "792", sourceId: "71", agency: "デジタル庁 / Digital Agency", docType: "page", sourceUrl: "https://www.digital.go.jp/policies/mynumber", languages: "ja", firstSeen: "2026-06-15", lastSeen: "2026-06-15" },
+        { id: "793", sourceId: "72", agency: "総務省消防庁 / Fire and Disaster Management Agency (FDMA)", docType: "page", sourceUrl: "https://www.fdma.go.jp/mission/enrichment/appropriate/appropriate007.html", languages: "ja", firstSeen: "2026-06-15", lastSeen: "2026-06-15" },
+        { id: "794", sourceId: "73", agency: "内閣府 男女共同参画局 / Gender Equality Bureau, Cabinet Office", docType: "page", sourceUrl: "https://www.gender.go.jp/policy/no_violence/dv_navi/index.html", languages: "ja", firstSeen: "2026-06-15", lastSeen: "2026-06-15" },
+        { id: "796", sourceId: "73", agency: "内閣府 男女共同参画局 / Gender Equality Bureau, Cabinet Office", docType: "page", sourceUrl: "https://www.gender.go.jp/english_contents/mge/violence/info.html", languages: "en", firstSeen: "2026-06-15", lastSeen: "2026-06-15" },
+        { id: "802", sourceId: "75", agency: "国土交通省 / Ministry of Land, Infrastructure, Transport and Tourism (MLIT)", docType: "page", sourceUrl: "https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000055.html", languages: "ja", firstSeen: "2026-06-15", lastSeen: "2026-06-15" },
+        { id: "803", sourceId: "75", agency: "国土交通省 / Ministry of Land, Infrastructure, Transport and Tourism (MLIT)", docType: "flier", sourceUrl: "https://www.mlit.go.jp/jutakukentiku/house/content/001705429.pdf", languages: "ja", firstSeen: "2026-06-15", lastSeen: "2026-06-15" }
+      ];
+
+      const state = {
+        sources: FALLBACK_SOURCES.map(normalizeSource),
+        documents: FALLBACK_DOCUMENTS.map(normalizeDocument),
+        search: "",
+        jurisdiction: "",
+        loadState: "checking",
+        lastUpdated: null
+      };
+
+      if (window.SOLLOMY_SOURCES_DATA) {
+        state.sources = (window.SOLLOMY_SOURCES_DATA.sources || state.sources).map(normalizeSource);
+        state.documents = (window.SOLLOMY_SOURCES_DATA.documents || state.documents).map(normalizeDocument);
+      }
+
+      const elements = {
+        grid: document.querySelector("#source-grid"),
+        empty: document.querySelector("#empty-state"),
+        search: document.querySelector("#source-search"),
+        jurisdiction: document.querySelector("#jurisdiction-filter"),
+        loadStatus: document.querySelector("#load-status"),
+        resultCount: document.querySelector("#result-count"),
+        updatedLabel: document.querySelector("#updated-label"),
+        totalSources: document.querySelector("#total-sources"),
+        totalDocuments: document.querySelector("#total-documents"),
+        totalPdfs: document.querySelector("#total-pdfs")
+      };
+
+      function currentLanguage() {
+        const language = document.documentElement.dataset.lang || "en";
+        return translations[language] ? language : "en";
+      }
+
+      function t(key, replacements = {}) {
+        const copy = translations[currentLanguage()] || translations.en;
+        const template = copy[key] || translations.en[key] || "";
+        return Object.entries(replacements).reduce((text, [name, value]) => {
+          return text.replaceAll(`{${name}}`, value);
+        }, template);
+      }
+
+      function setLanguage(requestedLanguage, savePreference = true) {
+        const language = translations[requestedLanguage] ? requestedLanguage : "en";
+        document.documentElement.lang = language;
+        document.documentElement.dataset.lang = language;
+        document.title = t("title");
+
+        document.querySelectorAll(".language-select").forEach((selector) => {
+          selector.value = language;
+        });
+
+        document.querySelectorAll("[data-i18n]").forEach((element) => {
+          const translation = t(element.dataset.i18n);
+          if (translation) element.textContent = translation;
+        });
+
+        document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
+          const translation = t(element.dataset.i18nPlaceholder);
+          if (translation) element.setAttribute("placeholder", translation);
+        });
+
+        document.querySelectorAll("[data-i18n-label]").forEach((element) => {
+          const translation = t(element.dataset.i18nLabel);
+          if (translation) element.setAttribute("aria-label", translation);
+        });
+
+        if (savePreference) {
+          try {
+            localStorage.setItem("sollomy-language", language);
+          } catch {
+            // The selector still works if storage is unavailable.
+          }
+        }
+
+        renderLoadState();
+        renderAll();
+      }
+
+      function cellValue(cell) {
+        if (!cell) return "";
+        return cell.f ?? cell.v ?? "";
+      }
+
+      function normalizeKey(value) {
+        return String(value || "")
+          .toLowerCase()
+          .trim()
+          .replace(/[^a-z0-9]+/g, "_")
+          .replace(/^_+|_+$/g, "");
+      }
+
+      function toNumber(value) {
+        const number = Number(String(value || "0").replace(/,/g, ""));
+        return Number.isFinite(number) ? number : 0;
+      }
+
+      function cleanId(value) {
+        return String(value || "").trim().replace(/\.0$/, "");
+      }
+
+      function formatNumber(value) {
+        return new Intl.NumberFormat("en-US").format(value);
+      }
+
+      function normalizeSource(source) {
+        return {
+          ...source,
+          id: cleanId(source.id),
+          documents: toNumber(source.documents),
+          pdfs: toNumber(source.pdfs)
+        };
+      }
+
+      function normalizeDocument(document) {
+        return {
+          ...document,
+          id: cleanId(document.id),
+          sourceId: cleanId(document.sourceId)
+        };
+      }
+
+      function makeSource(row) {
+        const source = {
+          id: cleanId(row.source_id),
+          agency: row.agency,
+          jurisdiction: row.jurisdiction,
+          orgType: row.org_type,
+          domain: row.domain,
+          baseUrl: row.base_url,
+          documents: toNumber(row.documents_scraped),
+          pdfs: toNumber(row.pdf_docs)
+        };
+
+        if (!source.agency || !source.baseUrl) return null;
+        return source;
+      }
+
+      function makeDocument(row) {
+        const document = {
+          id: cleanId(row.doc_id),
+          sourceId: cleanId(row.source_id),
+          agency: row.agency,
+          docType: row.doc_type,
+          sourceUrl: row.source_url,
+          languages: row.official_langs,
+          firstSeen: row.first_seen,
+          lastSeen: row.last_seen
+        };
+
+        if (!document.agency || !document.sourceUrl) return null;
+        return document;
+      }
+
+      function parseVisualizationTable(table) {
+        const headers = table.cols.map((column) => normalizeKey(column.label || column.id));
+        return table.rows.map((row) => {
+          return headers.reduce((record, header, index) => {
+            record[header] = cellValue(row.c[index]);
+            return record;
+          }, {});
+        });
+      }
+
+      function parseSourcesTable(table) {
+        return parseVisualizationTable(table)
+          .map(makeSource)
+          .filter(Boolean);
+      }
+
+      function parseDocumentsTable(table) {
+        return parseVisualizationTable(table)
+          .map(makeDocument)
+          .filter(Boolean);
+      }
+
+      function sourceForDocument(document) {
+        return state.sources.find((source) => source.id === cleanId(document.sourceId));
+      }
+
+      function documentsForSource(source) {
+        return state.documents.filter((document) => cleanId(document.sourceId) === cleanId(source.id));
+      }
+
+      function documentText(document, source) {
+        return [
+          document.agency,
+          document.docType,
+          document.sourceUrl,
+          document.languages,
+          source ? source.jurisdiction : "",
+          source ? source.orgType : "",
+          source ? source.domain : ""
+        ]
+          .join(" ")
+          .toLowerCase();
+      }
+
+      function sourceMatches(source) {
+        const query = state.search.trim().toLowerCase();
+        const sourceText = [source.agency, source.jurisdiction, source.orgType, source.domain, source.baseUrl]
+          .join(" ")
+          .toLowerCase();
+        const documentMatch = documentsForSource(source).some((document) => {
+          return documentText(document, source).includes(query);
+        });
+        const matchesQuery =
+          !query ||
+          sourceText.includes(query) ||
+          documentMatch;
+        const matchesJurisdiction =
+          !state.jurisdiction || source.jurisdiction === state.jurisdiction;
+        return matchesQuery && matchesJurisdiction;
+      }
+
+      function renderFilters() {
+        const current = elements.jurisdiction.value;
+        const jurisdictions = [...new Set(state.sources.map((source) => source.jurisdiction).filter(Boolean))]
+          .sort((a, b) => a.localeCompare(b));
+
+        elements.jurisdiction.innerHTML = "";
+        const allOption = document.createElement("option");
+        allOption.value = "";
+        allOption.textContent = t("allJurisdictions");
+        elements.jurisdiction.append(allOption);
+        jurisdictions.forEach((jurisdiction) => {
+          const option = document.createElement("option");
+          option.value = jurisdiction;
+          option.textContent = jurisdiction;
+          elements.jurisdiction.append(option);
+        });
+        elements.jurisdiction.value = jurisdictions.includes(current) ? current : "";
+      }
+
+      function renderStats() {
+        const documents = state.sources.reduce((sum, source) => sum + source.documents, 0);
+        const pdfs = state.sources.reduce((sum, source) => sum + source.pdfs, 0);
+        elements.totalSources.textContent = formatNumber(state.sources.length);
+        elements.totalDocuments.textContent = formatNumber(documents);
+        elements.totalPdfs.textContent = formatNumber(pdfs);
+      }
+
+      function renderSources() {
+        const visibleSources = state.sources.filter(sourceMatches);
+        elements.grid.innerHTML = "";
+
+        visibleSources.forEach((source) => {
+          const sourceDocuments = documentsForSource(source);
+          const trackedDocuments = Math.max(source.documents, sourceDocuments.length);
+          const documentSummary = sourceDocuments.length
+            ? sourceDocuments.length === trackedDocuments
+              ? t("documentLinks", { count: formatNumber(sourceDocuments.length) })
+              : t("linksShown", {
+                  shown: formatNumber(sourceDocuments.length),
+                  tracked: formatNumber(trackedDocuments)
+                })
+            : trackedDocuments
+              ? t("linksNotLoaded", { tracked: formatNumber(trackedDocuments) })
+              : t("noDocuments");
+          const documentItems = sourceDocuments.map((document) => {
+            const languageTag = document.languages
+              ? `<span class="tag">${escapeHtml(document.languages.replace(/\|/g, ", "))}</span>`
+              : "";
+            const typeTag = document.docType
+              ? `<span class="tag">${escapeHtml(document.docType)}</span>`
+              : "";
+            const seenTag = document.lastSeen
+              ? `<span class="tag">seen ${escapeHtml(document.lastSeen)}</span>`
+              : "";
+            return `
+              <div class="document-item">
+                <a href="${escapeAttribute(document.sourceUrl)}" target="_blank" rel="noopener noreferrer">
+                  ${escapeHtml(document.sourceUrl)}
+                </a>
+                <div class="document-tags">
+                  ${typeTag}
+                  ${languageTag}
+                  ${seenTag}
+                </div>
+              </div>
+            `;
+          }).join("");
+          const documentsDropdown = sourceDocuments.length
+            ? `
+              <details class="document-dropdown">
+                <summary>${documentSummary}</summary>
+                <div class="document-list">
+                  ${documentItems}
+                </div>
+              </details>
+            `
+            : `
+              <div class="document-dropdown">
+                <p class="load-note">${documentSummary}</p>
+              </div>
+            `;
+          const card = document.createElement("article");
+          card.className = "source-card";
+          card.innerHTML = `
+            <div>
+              <h3>${escapeHtml(source.agency)}</h3>
+              <div class="source-meta">
+                ${source.jurisdiction ? `<span class="tag">${escapeHtml(source.jurisdiction)}</span>` : ""}
+                ${source.orgType ? `<span class="tag">${escapeHtml(source.orgType.replace(/_/g, " "))}</span>` : ""}
+              </div>
+            </div>
+            <div class="source-counts">
+              <span><strong>${formatNumber(trackedDocuments)}</strong> tracked docs</span>
+              <span><strong>${formatNumber(source.pdfs)}</strong> tracked PDFs</span>
+            </div>
+            <a class="official-link" href="${escapeAttribute(source.baseUrl)}" target="_blank" rel="noopener noreferrer">
+              ${escapeHtml(source.domain || source.baseUrl)}
+            </a>
+            ${documentsDropdown}
+          `;
+          elements.grid.append(card);
+        });
+
+        elements.resultCount.textContent = t("resultCount", {
+          visible: formatNumber(visibleSources.length),
+          total: formatNumber(state.sources.length),
+          documents: formatNumber(state.documents.length)
+        });
+        elements.empty.classList.toggle("is-visible", visibleSources.length === 0 && state.sources.length > 0);
+      }
+
+      function renderAll() {
+        renderFilters();
+        renderStats();
+        renderSources();
+      }
+
+      function renderLoadState() {
+        if (state.loadState === "loaded" && state.lastUpdated) {
+          elements.loadStatus.textContent = t("loadedStatus");
+          elements.updatedLabel.textContent = t("updated", {
+            time: state.lastUpdated.toLocaleTimeString([], {
+              hour: "numeric",
+              minute: "2-digit"
+            })
+          });
+          return;
+        }
+
+        if (state.loadState === "error") {
+          elements.loadStatus.textContent = state.sources.length
+            ? t("savedList")
+            : t("loadFailed");
+          elements.updatedLabel.textContent = t("updatePaused");
+          return;
+        }
+
+        elements.loadStatus.textContent = t("loadingStatus");
+        elements.updatedLabel.textContent = t("autoUpdating");
+      }
+
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, (character) => {
+          return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+          }[character];
+        });
+      }
+
+      function escapeAttribute(value) {
+        const url = String(value || "").trim();
+        if (!/^https?:\/\//i.test(url)) return "#";
+        return escapeHtml(url);
+      }
+
+      function updateLoadedState() {
+        state.loadState = "loaded";
+        state.lastUpdated = new Date();
+        renderLoadState();
+      }
+
+      function showLoadError() {
+        state.loadState = "error";
+        renderLoadState();
+      }
+
+      function showDocumentLoadError() {
+        renderSources();
+      }
+
+      window.sollomySourcesLoaded = function sollomySourcesLoaded(response) {
+        if (!response || response.status === "error" || !response.table) {
+          showLoadError();
+          return;
+        }
+
+        state.sources = parseSourcesTable(response.table);
+        updateLoadedState();
+        renderAll();
+      };
+
+      window.sollomyDocumentsLoaded = function sollomyDocumentsLoaded(response) {
+        if (!response || response.status === "error" || !response.table) {
+          showDocumentLoadError();
+          return;
+        }
+
+        state.documents = parseDocumentsTable(response.table);
+        renderSources();
+      };
+
+      function loadSheet(sheetId, handlerName, loaderName, onError) {
+        const previousScript = document.querySelector(`[data-source-loader="${loaderName}"]`);
+        if (previousScript) previousScript.remove();
+
+        const script = document.createElement("script");
+        const cacheBust = Date.now();
+        script.dataset.sourceLoader = loaderName;
+        script.src =
+          `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?gid=${sheetId}` +
+          `&tqx=out:json;responseHandler:${handlerName}&cache=${cacheBust}`;
+        script.onerror = onError;
+        document.body.append(script);
+      }
+
+      function loadSources() {
+        loadSheet(SOURCES_SHEET_ID, "sollomySourcesLoaded", "sources", showLoadError);
+        loadSheet(DOCUMENTS_SHEET_ID, "sollomyDocumentsLoaded", "documents", showDocumentLoadError);
+      }
+
+      elements.search.addEventListener("input", (event) => {
+        state.search = event.target.value;
+        renderSources();
+      });
+
+      elements.jurisdiction.addEventListener("change", (event) => {
+        state.jurisdiction = event.target.value;
+        renderSources();
+      });
+
+      document.querySelectorAll(".language-select").forEach((selector) => {
+        selector.addEventListener("change", (event) => {
+          setLanguage(event.target.value);
+        });
+      });
+
+      setLanguage(document.documentElement.dataset.lang, false);
+      loadSources();
+      window.setInterval(loadSources, REFRESH_INTERVAL_MS);
+    </script>
+  </body>
+</html>

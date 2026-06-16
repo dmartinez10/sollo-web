@@ -380,6 +380,15 @@
         grid-template-columns: 50px 1fr;
         gap: 14px;
         align-items: start;
+        color: inherit;
+        text-decoration: none;
+        transition: color 160ms ease, transform 160ms ease;
+      }
+
+      .benefit[href]:hover,
+      .benefit[href]:focus-visible {
+        color: var(--green-dark);
+        transform: translateY(-2px);
       }
 
       .benefit-icon,
@@ -1023,7 +1032,7 @@
         <div class="mobile-art" aria-hidden="true"></div>
 
         <div class="benefits" id="discover">
-          <article class="benefit">
+          <a class="benefit" href="sources.html">
             <span class="benefit-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
                 <path d="M12 3 5 6v5c0 4.5 2.7 7.8 7 10 4.3-2.2 7-5.5 7-10V6l-7-3Z" />
@@ -1034,7 +1043,7 @@
               <strong data-i18n="benefitOfficialTitle">Official sources</strong>
               <p data-i18n="benefitOfficialText">Direct from government sites</p>
             </div>
-          </article>
+          </a>
 
           <article class="benefit">
             <span class="benefit-icon">

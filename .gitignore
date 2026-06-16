@@ -9,3 +9,4 @@ Thumbs.db
 # Local dev
 node_modules/
 .claude/
+sources-workbook.xlsx
