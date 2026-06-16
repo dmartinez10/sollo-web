@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Learn about Sollo and how it helps people find trustworthy public support information."
+      content="Learn about Sollo, solo lifestyle infrastructure for independent living in Japan."
     />
     <title>Sollo | About</title>
     <script>
@@ -70,8 +70,8 @@
         align-items: center;
         justify-content: space-between;
         gap: 24px;
-        min-height: 88px;
-        padding: 14px clamp(24px, 5vw, 76px);
+        min-height: 74px;
+        padding: 10px clamp(22px, 4vw, 56px);
         border-bottom: 1px solid var(--line);
         background: rgba(247, 235, 221, 0.88);
         backdrop-filter: blur(14px);
@@ -80,13 +80,13 @@
       .brand {
         display: inline-flex;
         align-items: center;
-        gap: 14px;
+        gap: 12px;
         text-decoration: none;
       }
 
       .brand-mark {
-        width: 56px;
-        height: 56px;
+        width: 46px;
+        height: 46px;
         border-radius: 50%;
         object-fit: cover;
         box-shadow: 0 5px 18px rgba(23, 35, 29, 0.12);
@@ -94,25 +94,30 @@
 
       .brand-name {
         font-family: "Fraunces", serif;
-        font-size: clamp(1.65rem, 2.6vw, 2.25rem);
+        font-size: clamp(1.45rem, 2vw, 1.95rem);
         font-weight: 600;
       }
 
       .header-actions {
         display: flex;
         align-items: center;
-        gap: 14px;
+        justify-content: flex-end;
+        gap: 12px;
       }
 
-      .nav-link {
+      .back-link {
+        display: inline-flex;
+        width: fit-content;
+        margin-bottom: 14px;
         color: var(--green-dark);
-        font-weight: 700;
+        font-size: 0.9rem;
+        font-weight: 800;
         text-decoration: none;
         text-underline-offset: 6px;
       }
 
-      .nav-link:hover,
-      .nav-link:focus-visible {
+      .back-link:hover,
+      .back-link:focus-visible {
         text-decoration: underline;
       }
 
@@ -124,14 +129,14 @@
 
       .language-control svg {
         position: absolute;
-        left: 17px;
-        width: 18px;
+        left: 15px;
+        width: 17px;
         pointer-events: none;
       }
 
       .language-select {
-        min-height: 50px;
-        padding: 0 38px 0 46px;
+        min-height: 44px;
+        padding: 0 34px 0 42px;
         border: 1px solid var(--line);
         border-radius: 999px;
         background: rgba(255, 248, 238, 0.64);
@@ -145,7 +150,7 @@
       main {
         width: min(100% - 40px, 1080px);
         margin: 0 auto;
-        padding: clamp(56px, 8vw, 96px) 0;
+        padding: clamp(18px, 3vw, 32px) 0 clamp(56px, 8vw, 96px);
       }
 
       .hero {
@@ -232,15 +237,16 @@
 
       @media (max-width: 760px) {
         .site-header {
-          align-items: flex-start;
-          flex-direction: column;
-          padding: 20px 28px;
+          align-items: center;
+          flex-direction: row;
+          gap: 14px;
+          padding: 18px 24px;
         }
 
         .header-actions {
-          width: 100%;
-          flex-wrap: wrap;
-          justify-content: space-between;
+          width: auto;
+          flex-wrap: nowrap;
+          justify-content: flex-end;
         }
 
         .about-grid {
@@ -262,8 +268,6 @@
         <span class="brand-name">Sollo</span>
       </a>
       <div class="header-actions">
-        <a class="nav-link" href="index.html" data-i18n="home">Home</a>
-        <a class="nav-link" href="sources.html" data-i18n="sources">Sources</a>
         <label class="language-control">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="12" r="9" />
@@ -271,50 +275,57 @@
           </svg>
           <select class="language-select" aria-label="Language">
             <option value="en">English</option>
-            <option value="ja">日本語</option>
-            <option value="zh">中文</option>
-            <option value="vi">Tiếng Việt</option>
-            <option value="ko">한국어</option>
-            <option value="es">Español</option>
-            <option value="pt">Português</option>
+            <option value="ja">Japanese</option>
+            <option value="zh">Chinese</option>
+            <option value="vi">Vietnamese</option>
+            <option value="ko">Korean</option>
+            <option value="es">Spanish</option>
+            <option value="pt">Portuguese</option>
           </select>
         </label>
       </div>
     </header>
 
     <main>
+      <a class="back-link" href="index.html" data-i18n="backHome">Back to home</a>
       <section class="hero" aria-labelledby="page-title">
         <p class="eyebrow" data-i18n="eyebrow">About Sollo</p>
-        <h1 id="page-title" data-i18n="headline">Public support should be easier to understand.</h1>
+        <h1 id="page-title" data-i18n="headline">Solo lifestyle infrastructure for independent living in Japan.</h1>
         <p class="intro" data-i18n="intro">
-          Sollo is being built to help people find reliable information about benefits,
-          public services, and practical support without having to decode a maze of official pages.
+          Sollo is a companion AI and solo-friendly discovery platform that helps people
+          navigate daily life, access hidden support, and find things to do without forcing
+          social engagement.
         </p>
       </section>
 
       <section class="about-grid" aria-label="About Sollo">
         <div class="panel">
-          <h2 data-i18n="missionTitle">What Sollo does</h2>
+          <h2 data-i18n="missionTitle">Why Sollo exists</h2>
           <p data-i18n="missionText">
-            Sollo gathers official source links, keeps them traceable, and turns complex
-            public-service information into clearer guidance. The goal is simple: help people
-            understand what may apply to them and where the official information lives.
+            Solo living in Japan is becoming more common, but support is still fragmented,
+            bureaucratic, local, and often hard to ask for. Sollo turns uncertain moments into
+            calm plans: what applies, what to do next, which documents matter, where to go,
+            and how to reset without pressure.
           </p>
         </div>
 
         <div class="values">
-          <h2 data-i18n="valuesTitle">How we think about it</h2>
+          <h2 data-i18n="valuesTitle">The four pillars</h2>
           <article class="value">
-            <strong data-i18n="valueOfficialTitle">Official first</strong>
-            <p data-i18n="valueOfficialText">Information should point back to government and public-service sources whenever possible.</p>
+            <strong data-i18n="valueOfficialTitle">Life Navigator</strong>
+            <p data-i18n="valueOfficialText">Guided flows for job loss, visas, taxes, health insurance, pension, single-parent support, and ward benefits.</p>
           </article>
           <article class="value">
-            <strong data-i18n="valuePlainTitle">Plain language</strong>
-            <p data-i18n="valuePlainText">The page should explain what matters without making people learn the bureaucracy first.</p>
+            <strong data-i18n="valuePlainTitle">Solo Discovery</strong>
+            <p data-i18n="valuePlainText">Curated places, events, and reset activities designed for individuals, not crowds.</p>
           </article>
           <article class="value">
-            <strong data-i18n="valuePersonalTitle">Useful to real situations</strong>
-            <p data-i18n="valuePersonalText">Support information becomes more useful when it can be filtered around a person’s actual needs.</p>
+            <strong data-i18n="valuePersonalTitle">Parallel Presence</strong>
+            <p data-i18n="valuePersonalText">A softer way to share space with others: present together, open to a light hello, never forced.</p>
+          </article>
+          <article class="value">
+            <strong data-i18n="valueCanvasTitle">Solo Canvas</strong>
+            <p data-i18n="valueCanvasText">A personal space for thoughts and experiences, built for self-expression instead of viral pressure.</p>
           </article>
         </div>
       </section>
@@ -323,119 +334,125 @@
     <script>
       const translations = {
         en: {
-          home: "Home",
-          sources: "Sources",
+          backHome: "Back to home",
           eyebrow: "About Sollo",
-          headline: "Public support should be easier to understand.",
-          intro: "Sollo is being built to help people find reliable information about benefits, public services, and practical support without having to decode a maze of official pages.",
-          missionTitle: "What Sollo does",
-          missionText: "Sollo gathers official source links, keeps them traceable, and turns complex public-service information into clearer guidance. The goal is simple: help people understand what may apply to them and where the official information lives.",
-          valuesTitle: "How we think about it",
-          valueOfficialTitle: "Official first",
-          valueOfficialText: "Information should point back to government and public-service sources whenever possible.",
-          valuePlainTitle: "Plain language",
-          valuePlainText: "The page should explain what matters without making people learn the bureaucracy first.",
-          valuePersonalTitle: "Useful to real situations",
-          valuePersonalText: "Support information becomes more useful when it can be filtered around a person’s actual needs."
+          headline: "Solo lifestyle infrastructure for independent living in Japan.",
+          intro: "Sollo is a companion AI and solo-friendly discovery platform that helps people navigate daily life, access hidden support, and find things to do without forcing social engagement.",
+          missionTitle: "Why Sollo exists",
+          missionText: "Solo living in Japan is becoming more common, but support is still fragmented, bureaucratic, local, and often hard to ask for. Sollo turns uncertain moments into calm plans: what applies, what to do next, which documents matter, where to go, and how to reset without pressure.",
+          valuesTitle: "The four pillars",
+          valueOfficialTitle: "Life Navigator",
+          valueOfficialText: "Guided flows for job loss, visas, taxes, health insurance, pension, single-parent support, and ward benefits.",
+          valuePlainTitle: "Solo Discovery",
+          valuePlainText: "Curated places, events, and reset activities designed for individuals, not crowds.",
+          valuePersonalTitle: "Parallel Presence",
+          valuePersonalText: "A softer way to share space with others: present together, open to a light hello, never forced.",
+          valueCanvasTitle: "Solo Canvas",
+          valueCanvasText: "A personal space for thoughts and experiences, built for self-expression instead of viral pressure."
         },
         ja: {
-          home: "ホーム",
-          sources: "ソース",
+          backHome: "ホームに戻る",
           eyebrow: "Solloについて",
-          headline: "公的支援はもっと分かりやすくあるべきです。",
-          intro: "Solloは、給付金、公共サービス、実用的な支援について、複雑な公式ページを読み解かなくても信頼できる情報にたどり着けるように作られています。",
-          missionTitle: "Solloがすること",
-          missionText: "Solloは公式ソースのリンクを集め、追跡できる形で保ち、複雑な公的サービス情報をより分かりやすい案内に変えます。目的はシンプルです。自分に関係する可能性のある情報と、その公式情報の場所を理解しやすくすることです。",
-          valuesTitle: "大切にしている考え方",
-          valueOfficialTitle: "公式情報を優先",
-          valueOfficialText: "情報はできる限り政府や公共サービスの公式ソースに戻れるようにします。",
-          valuePlainTitle: "分かりやすい言葉",
-          valuePlainText: "制度を先に学ばなくても、大事なことが分かるページを目指します。",
-          valuePersonalTitle: "実際の状況に役立つ",
-          valuePersonalText: "支援情報は、その人の実際の必要に合わせて絞り込めるほど役に立ちます。"
+          headline: "日本で自立して暮らすためのソロ生活インフラ。",
+          intro: "Solloは、日常生活の判断、見つけにくい支援、ひとりでも楽しめる発見を、無理な交流なしで支えるコンパニオンAIとソロ向け発見プラットフォームです。",
+          missionTitle: "Solloが必要な理由",
+          missionText: "日本ではひとり暮らしが一般的になりつつありますが、支援は分散し、手続きは複雑で、地域差もあり、相談しづらいことがあります。Solloは不安な瞬間を、対象制度、次の行動、必要書類、行く場所、無理のない気分転換まで含む落ち着いた計画に変えます。",
+          valuesTitle: "4つの柱",
+          valueOfficialTitle: "ライフナビゲーター",
+          valueOfficialText: "失業、在留資格、税金、健康保険、年金、ひとり親支援、自治体の給付などを段階的に案内します。",
+          valuePlainTitle: "ソロディスカバリー",
+          valuePlainText: "群れではなく個人のために、場所、イベント、気分を整える活動を提案します。",
+          valuePersonalTitle: "パラレルプレゼンス",
+          valuePersonalText: "同じ場所にいながら、軽く挨拶する余地だけを残す、強制されないやわらかなつながり方です。",
+          valueCanvasTitle: "ソロキャンバス",
+          valueCanvasText: "拡散を競うためではなく、自分の考えや経験を表現するための個人スペースです。"
         },
         zh: {
-          home: "首页",
-          sources: "来源",
+          backHome: "返回首页",
           eyebrow: "关于 Sollo",
-          headline: "公共支持信息应该更容易理解。",
-          intro: "Sollo 正在帮助人们查找关于福利、公共服务和实际支持的可靠信息，而不必在复杂的官方页面中摸索。",
-          missionTitle: "Sollo 做什么",
-          missionText: "Sollo 收集官方来源链接，保持可追溯，并把复杂的公共服务信息转化为更清晰的指引。目标很简单：帮助人们了解哪些信息可能适用于自己，以及官方信息在哪里。",
-          valuesTitle: "我们的思路",
-          valueOfficialTitle: "官方优先",
-          valueOfficialText: "信息应尽可能指向政府和公共服务的官方来源。",
-          valuePlainTitle: "清楚易懂",
-          valuePlainText: "页面应该说明重要内容，而不是先让人学习复杂制度。",
-          valuePersonalTitle: "适合真实情况",
-          valuePersonalText: "当支持信息可以按个人实际需求筛选时，它会更有用。"
+          headline: "面向日本独立生活的单人生活基础设施。",
+          intro: "Sollo 是一个伴侣式 AI 和面向单人生活的发现平台，帮助人们处理日常生活、找到隐藏支持，并发现可独自参与的活动，而不强迫社交。",
+          missionTitle: "为什么需要 Sollo",
+          missionText: "在日本，独自生活越来越普遍，但支持系统仍然分散、官僚、地方差异明显，也常常难以开口询问。Sollo 把不确定的时刻变成平静的计划：适用什么、下一步做什么、需要哪些文件、去哪里，以及如何无压力地恢复状态。",
+          valuesTitle: "四个支柱",
+          valueOfficialTitle: "生活导航",
+          valueOfficialText: "为失业、签证、税务、健康保险、养老金、单亲支持和区市福利提供引导流程。",
+          valuePlainTitle: "单人发现",
+          valuePlainText: "推荐适合个人而非人群的地点、活动和放松选择。",
+          valuePersonalTitle: "并行陪伴",
+          valuePersonalText: "一种更柔和的共享空间方式：一起存在，可以轻声问候，但绝不强迫。",
+          valueCanvasTitle: "Solo Canvas",
+          valueCanvasText: "用于记录想法和经历的个人空间，重在自我表达，而不是追求传播压力。"
         },
         vi: {
-          home: "Trang chủ",
-          sources: "Nguồn",
+          backHome: "Về trang chủ",
           eyebrow: "Về Sollo",
-          headline: "Hỗ trợ công nên dễ hiểu hơn.",
-          intro: "Sollo đang được xây dựng để giúp mọi người tìm thông tin đáng tin cậy về phúc lợi, dịch vụ công và hỗ trợ thực tế mà không phải tự giải mã quá nhiều trang chính thức.",
-          missionTitle: "Sollo làm gì",
-          missionText: "Sollo tập hợp liên kết nguồn chính thức, giữ chúng có thể truy vết, và biến thông tin dịch vụ công phức tạp thành hướng dẫn rõ ràng hơn. Mục tiêu rất đơn giản: giúp mọi người hiểu điều gì có thể phù hợp với họ và thông tin chính thức nằm ở đâu.",
-          valuesTitle: "Cách chúng tôi suy nghĩ",
-          valueOfficialTitle: "Ưu tiên nguồn chính thức",
-          valueOfficialText: "Thông tin nên trỏ về nguồn của chính phủ và dịch vụ công bất cứ khi nào có thể.",
-          valuePlainTitle: "Ngôn ngữ dễ hiểu",
-          valuePlainText: "Trang nên giải thích điều quan trọng mà không bắt mọi người học bộ máy hành chính trước.",
-          valuePersonalTitle: "Hữu ích cho hoàn cảnh thật",
-          valuePersonalText: "Thông tin hỗ trợ hữu ích hơn khi có thể lọc theo nhu cầu thực tế của từng người."
+          headline: "Hạ tầng sống một mình cho cuộc sống độc lập tại Nhật Bản.",
+          intro: "Sollo là AI đồng hành và nền tảng khám phá thân thiện với người đi một mình, giúp mọi người định hướng đời sống hằng ngày, tìm hỗ trợ khó thấy và chọn hoạt động mà không ép buộc giao tiếp xã hội.",
+          missionTitle: "Vì sao Sollo tồn tại",
+          missionText: "Sống một mình ở Nhật ngày càng phổ biến, nhưng hệ thống hỗ trợ vẫn phân mảnh, nhiều thủ tục, phụ thuộc địa phương và khó hỏi. Sollo biến những lúc bối rối thành kế hoạch bình tĩnh: điều gì phù hợp, bước tiếp theo, giấy tờ cần có, nơi cần đến và cách hồi phục không áp lực.",
+          valuesTitle: "Bốn trụ cột",
+          valueOfficialTitle: "Life Navigator",
+          valueOfficialText: "Các luồng hướng dẫn cho mất việc, visa, thuế, bảo hiểm y tế, lương hưu, hỗ trợ cha mẹ đơn thân và phúc lợi địa phương.",
+          valuePlainTitle: "Solo Discovery",
+          valuePlainText: "Gợi ý địa điểm, sự kiện và hoạt động phục hồi dành cho cá nhân, không phải đám đông.",
+          valuePersonalTitle: "Parallel Presence",
+          valuePersonalText: "Một cách chia sẻ không gian nhẹ nhàng hơn: cùng hiện diện, có thể chào nhẹ, nhưng không bị ép buộc.",
+          valueCanvasTitle: "Solo Canvas",
+          valueCanvasText: "Không gian cá nhân cho suy nghĩ và trải nghiệm, được thiết kế cho biểu đạt bản thân thay vì áp lực lan truyền."
         },
         ko: {
-          home: "홈",
-          sources: "출처",
+          backHome: "홈으로 돌아가기",
           eyebrow: "Sollo 소개",
-          headline: "공공 지원은 더 이해하기 쉬워야 합니다.",
-          intro: "Sollo는 사람들이 복잡한 공식 페이지를 해석하지 않아도 혜택, 공공 서비스, 실질적인 지원에 관한 신뢰할 수 있는 정보를 찾도록 돕기 위해 만들어지고 있습니다.",
-          missionTitle: "Sollo가 하는 일",
-          missionText: "Sollo는 공식 출처 링크를 모으고 추적 가능하게 유지하며, 복잡한 공공 서비스 정보를 더 명확한 안내로 바꿉니다. 목표는 간단합니다. 무엇이 자신에게 해당될 수 있는지, 공식 정보가 어디에 있는지 이해하도록 돕는 것입니다.",
-          valuesTitle: "우리가 생각하는 방식",
-          valueOfficialTitle: "공식 정보 우선",
-          valueOfficialText: "정보는 가능한 한 정부와 공공 서비스의 공식 출처로 이어져야 합니다.",
-          valuePlainTitle: "쉬운 언어",
-          valuePlainText: "사람들이 행정 체계를 먼저 배워야 하기보다 중요한 내용을 이해할 수 있어야 합니다.",
-          valuePersonalTitle: "실제 상황에 유용하게",
-          valuePersonalText: "지원 정보는 개인의 실제 필요에 맞게 걸러질 때 더 유용해집니다."
+          headline: "일본에서 독립적으로 살아가기 위한 솔로 라이프 인프라.",
+          intro: "Sollo는 일상생활을 탐색하고, 숨겨진 지원을 찾고, 강제적인 사회적 참여 없이 할 일을 발견하도록 돕는 컴패니언 AI이자 솔로 친화적 발견 플랫폼입니다.",
+          missionTitle: "Sollo가 필요한 이유",
+          missionText: "일본에서 1인 생활은 점점 흔해지고 있지만 지원은 여전히 분산되어 있고, 행정적이며, 지역마다 다르고, 묻기 어려운 경우가 많습니다. Sollo는 불확실한 순간을 적용 가능한 지원, 다음 행동, 필요한 서류, 갈 곳, 부담 없는 회복 방법까지 포함한 차분한 계획으로 바꿉니다.",
+          valuesTitle: "네 가지 기둥",
+          valueOfficialTitle: "라이프 내비게이터",
+          valueOfficialText: "실직, 비자, 세금, 건강보험, 연금, 한부모 지원, 구청 혜택을 단계별 흐름으로 안내합니다.",
+          valuePlainTitle: "솔로 디스커버리",
+          valuePlainText: "군중이 아닌 개인을 위해 장소, 이벤트, 회복 활동을 큐레이션합니다.",
+          valuePersonalTitle: "패럴렐 프레즌스",
+          valuePersonalText: "같은 공간에 함께 있으면서 가벼운 인사만 열어두는, 강요 없는 부드러운 연결 방식입니다.",
+          valueCanvasTitle: "솔로 캔버스",
+          valueCanvasText: "바이럴 압박이 아니라 자기표현을 위한 생각과 경험의 개인 공간입니다."
         },
         es: {
-          home: "Inicio",
-          sources: "Fuentes",
+          backHome: "Volver al inicio",
           eyebrow: "Acerca de Sollo",
-          headline: "El apoyo público debería ser más fácil de entender.",
-          intro: "Sollo se está construyendo para ayudar a las personas a encontrar información confiable sobre beneficios, servicios públicos y apoyo práctico sin tener que descifrar un laberinto de páginas oficiales.",
-          missionTitle: "Qué hace Sollo",
-          missionText: "Sollo reúne enlaces de fuentes oficiales, los mantiene rastreables y convierte información compleja de servicios públicos en orientación más clara. El objetivo es simple: ayudar a las personas a entender qué puede aplicar a su situación y dónde vive la información oficial.",
-          valuesTitle: "Cómo lo pensamos",
-          valueOfficialTitle: "Primero lo oficial",
-          valueOfficialText: "La información debe volver a fuentes gubernamentales y de servicios públicos siempre que sea posible.",
-          valuePlainTitle: "Lenguaje claro",
-          valuePlainText: "La página debe explicar lo importante sin obligar a aprender primero la burocracia.",
-          valuePersonalTitle: "Útil para situaciones reales",
-          valuePersonalText: "La información de apoyo es más útil cuando puede filtrarse según las necesidades reales de una persona."
+          headline: "Infraestructura de vida en solitario para vivir de forma independiente en Japón.",
+          intro: "Sollo es una IA compañera y una plataforma de descubrimiento pensada para personas que hacen cosas solas: ayuda a navegar la vida diaria, acceder a apoyos ocultos y encontrar actividades sin forzar la interacción social.",
+          missionTitle: "Por qué existe Sollo",
+          missionText: "Vivir solo en Japón es cada vez más común, pero el apoyo sigue fragmentado, burocrático, local y a menudo difícil de pedir. Sollo convierte los momentos de incertidumbre en planes tranquilos: qué aplica, qué hacer después, qué documentos importan, a dónde ir y cómo reiniciar sin presión.",
+          valuesTitle: "Los cuatro pilares",
+          valueOfficialTitle: "Life Navigator",
+          valueOfficialText: "Flujos guiados para pérdida de empleo, visas, impuestos, seguro médico, pensión, apoyo para madres o padres solteros y beneficios locales.",
+          valuePlainTitle: "Solo Discovery",
+          valuePlainText: "Lugares, eventos y actividades de reset pensados para individuos, no para multitudes.",
+          valuePersonalTitle: "Parallel Presence",
+          valuePersonalText: "Una forma más suave de compartir espacio: estar presentes juntos, abiertos a un saludo ligero, nunca forzado.",
+          valueCanvasTitle: "Solo Canvas",
+          valueCanvasText: "Un espacio personal para pensamientos y experiencias, diseñado para la autoexpresión y no para la presión viral."
         },
         pt: {
-          home: "Início",
-          sources: "Fontes",
+          backHome: "Voltar ao início",
           eyebrow: "Sobre a Sollo",
-          headline: "O apoio público deveria ser mais fácil de entender.",
-          intro: "A Sollo está sendo criada para ajudar pessoas a encontrar informações confiáveis sobre benefícios, serviços públicos e apoio prático sem precisar decifrar um labirinto de páginas oficiais.",
-          missionTitle: "O que a Sollo faz",
-          missionText: "A Sollo reúne links de fontes oficiais, mantém tudo rastreável e transforma informações complexas de serviços públicos em orientações mais claras. O objetivo é simples: ajudar as pessoas a entender o que pode se aplicar a elas e onde está a informação oficial.",
-          valuesTitle: "Como pensamos sobre isso",
-          valueOfficialTitle: "Oficial primeiro",
-          valueOfficialText: "As informações devem apontar para fontes do governo e de serviços públicos sempre que possível.",
-          valuePlainTitle: "Linguagem clara",
-          valuePlainText: "A página deve explicar o que importa sem fazer as pessoas aprenderem a burocracia primeiro.",
-          valuePersonalTitle: "Útil para situações reais",
-          valuePersonalText: "Informações de apoio ficam mais úteis quando podem ser filtradas conforme as necessidades reais de uma pessoa."
+          headline: "Infraestrutura de vida solo para viver com independência no Japão.",
+          intro: "A Sollo é uma IA companheira e uma plataforma de descoberta amigável para quem vive ou faz coisas sozinho, ajudando pessoas a navegar a vida diária, acessar apoios ocultos e encontrar atividades sem forçar interação social.",
+          missionTitle: "Por que a Sollo existe",
+          missionText: "Morar sozinho no Japão está se tornando mais comum, mas o apoio ainda é fragmentado, burocrático, local e muitas vezes difícil de pedir. A Sollo transforma momentos incertos em planos calmos: o que se aplica, o que fazer depois, quais documentos importam, onde ir e como se recuperar sem pressão.",
+          valuesTitle: "Os quatro pilares",
+          valueOfficialTitle: "Life Navigator",
+          valueOfficialText: "Fluxos guiados para perda de emprego, vistos, impostos, seguro saúde, pensão, apoio a famílias monoparentais e benefícios locais.",
+          valuePlainTitle: "Solo Discovery",
+          valuePlainText: "Lugares, eventos e atividades de reset pensados para indivíduos, não para multidões.",
+          valuePersonalTitle: "Parallel Presence",
+          valuePersonalText: "Uma forma mais suave de compartilhar espaço: presentes juntos, abertos a um cumprimento leve, nunca forçado.",
+          valueCanvasTitle: "Solo Canvas",
+          valueCanvasText: "Um espaço pessoal para pensamentos e experiências, criado para autoexpressão em vez de pressão viral."
         }
       };
-
       function setLanguage(requestedLanguage, savePreference = true) {
         const language = translations[requestedLanguage] ? requestedLanguage : "en";
         const copy = translations[language];
