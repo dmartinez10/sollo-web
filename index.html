@@ -277,6 +277,7 @@
       }
 
       .store-badge {
+        position: relative;
         display: inline-flex;
         align-items: center;
         gap: 10px;
@@ -319,6 +320,37 @@
         font-size: 1.08rem;
         font-weight: 600;
         letter-spacing: -0.02em;
+      }
+
+      /* Coming-soon state: store apps not published yet */
+      .store-badge--soon {
+        background: #2b302c;
+        border-color: rgba(255, 255, 255, 0.08);
+        box-shadow: none;
+        cursor: default;
+        pointer-events: none;
+      }
+
+      .store-badge--soon svg,
+      .store-badge--soon .store-badge-copy {
+        opacity: 0.5;
+        filter: grayscale(1);
+      }
+
+      .coming-soon-tag {
+        position: absolute;
+        top: -9px;
+        right: -8px;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: var(--rust);
+        color: var(--paper-light);
+        font-size: 0.56rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        box-shadow: 0 4px 12px rgba(23, 35, 29, 0.28);
       }
 
       .journey {
@@ -1004,12 +1036,14 @@
             </a>
           </div>
           <div class="store-badges" aria-label="Download Sollo">
+            <!-- Store links disabled until launch. Original URLs:
+                 App Store:   https://apps.apple.com/us/search?term=Sollo
+                 Google Play: https://play.google.com/store/search?q=Sollo&amp;c=apps -->
             <a
-              class="store-badge"
-              href="https://apps.apple.com/us/search?term=Sollo"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Search for Sollo on the App Store"
+              class="store-badge store-badge--soon"
+              aria-disabled="true"
+              tabindex="-1"
+              aria-label="Sollo on the App Store — coming soon"
             >
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M16.7 12.8c0-2.5 2.1-3.7 2.2-3.8a4.8 4.8 0 0 0-3.8-2c-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.3-.9a5 5 0 0 0-4.2 2.6c-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.3 2.5 1.3-.1 1.8-.8 3.4-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.2-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-3-.9-3-4.1ZM14 5.3A4.4 4.4 0 0 0 15 2a4.5 4.5 0 0 0-3 1.5 4.2 4.2 0 0 0-1.1 3.2A3.7 3.7 0 0 0 14 5.3Z" />
@@ -1018,13 +1052,13 @@
                 <span class="store-badge-small">Download on the</span>
                 <span class="store-badge-name">App Store</span>
               </span>
+              <span class="coming-soon-tag">Coming soon</span>
             </a>
             <a
-              class="store-badge"
-              href="https://play.google.com/store/search?q=Sollo&amp;c=apps"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Search for Sollo on Google Play"
+              class="store-badge store-badge--soon"
+              aria-disabled="true"
+              tabindex="-1"
+              aria-label="Sollo on Google Play — coming soon"
             >
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path fill="#00d6ff" d="M3.6 2.3 14 12 3.6 21.7c-.4-.3-.6-.8-.6-1.4V3.7c0-.6.2-1.1.6-1.4Z" />
@@ -1036,6 +1070,7 @@
                 <span class="store-badge-small">GET IT ON</span>
                 <span class="store-badge-name">Google Play</span>
               </span>
+              <span class="coming-soon-tag">Coming soon</span>
             </a>
           </div>
         </div>
