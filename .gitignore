@@ -10,3 +10,4 @@ Thumbs.db
 node_modules/
 .claude/
 sources-workbook.xlsx
+.vercel
