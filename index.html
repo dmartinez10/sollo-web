@@ -118,6 +118,7 @@
         padding: 14px clamp(24px, 5vw, 76px);
         border-bottom: none;
         background: var(--paper);
+        position: relative;
       }
 
       .brand {
@@ -583,41 +584,49 @@
 
         .mobile-menu {
           position: absolute;
-          top: calc(100% - 8px);
-          right: clamp(20px, 5vw, 76px);
+          top: 100%;
+          left: 0;
+          right: 0;
           z-index: 30;
-          width: min(280px, calc(100vw - 40px));
-          padding: 16px;
-          border: 1px solid var(--line);
-          border-radius: 20px;
-          background: rgba(255, 248, 238, 0.97);
-          box-shadow: var(--shadow);
+          padding: 12px 28px 20px;
+          border-top: 1px solid var(--line);
+          background: var(--paper);
+          box-shadow: 0 8px 24px rgba(63, 45, 28, 0.1);
         }
 
         .mobile-menu.is-open {
           display: grid;
-          gap: 8px;
+          gap: 4px;
         }
 
         .mobile-menu a {
-          padding: 10px 12px;
+          padding: 12px 4px;
           border-radius: 10px;
+          font-size: 1.1rem;
           font-weight: 600;
           text-decoration: none;
         }
 
         .mobile-menu a:hover,
         .mobile-menu a:focus-visible {
-          background: rgba(89, 109, 73, 0.1);
+          color: var(--green-dark);
         }
 
         .mobile-menu .language-control {
-          margin-top: 6px;
+          margin-top: 10px;
         }
 
         .mobile-menu .language-select {
           width: 100%;
           min-height: 46px;
+        }
+
+        .mobile-menu .lang-dropdown {
+          top: calc(100% + 6px);
+          left: 0;
+          right: auto;
+          min-width: 180px;
+          z-index: 200;
         }
 
         .hero-title {
@@ -633,6 +642,7 @@
           min-height: 104px;
           gap: 14px;
           padding: 20px 28px;
+          position: relative;
         }
 
         .brand {
@@ -709,41 +719,49 @@
 
         .mobile-menu {
           position: absolute;
-          top: calc(100% - 8px);
-          right: 20px;
+          top: 100%;
+          left: 0;
+          right: 0;
           z-index: 30;
-          width: min(280px, calc(100vw - 40px));
-          padding: 16px;
-          border: 1px solid var(--line);
-          border-radius: 20px;
-          background: rgba(255, 248, 238, 0.97);
-          box-shadow: var(--shadow);
+          padding: 12px 28px 20px;
+          border-top: 1px solid var(--line);
+          border-radius: 0;
+          background: var(--paper);
+          box-shadow: 0 8px 24px rgba(63, 45, 28, 0.1);
         }
 
         .mobile-menu.is-open {
           display: grid;
-          gap: 8px;
+          gap: 4px;
         }
 
         .mobile-menu a {
-          padding: 10px 12px;
-          border-radius: 10px;
+          padding: 12px 4px;
+          font-size: 1.1rem;
           font-weight: 600;
           text-decoration: none;
         }
 
         .mobile-menu a:hover,
         .mobile-menu a:focus-visible {
-          background: rgba(89, 109, 73, 0.1);
+          color: var(--green-dark);
         }
 
         .mobile-menu .language-control {
-          margin-top: 6px;
+          margin-top: 10px;
         }
 
         .mobile-menu .language-select {
           width: 100%;
           min-height: 46px;
+        }
+
+        .mobile-menu .lang-dropdown {
+          top: calc(100% + 6px);
+          left: 0;
+          right: auto;
+          min-width: 180px;
+          z-index: 200;
         }
 
         .hero {
