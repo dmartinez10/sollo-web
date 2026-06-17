@@ -117,7 +117,8 @@
         min-height: 88px;
         padding: 14px clamp(24px, 5vw, 76px);
         border-bottom: none;
-        background: transparent;
+        background: var(--paper);
+        position: relative;
       }
 
       .brand {
@@ -147,7 +148,7 @@
       }
 
       .main-nav a {
-        font-size: 0.96rem;
+        font-size: 1.2rem;
         font-weight: 600;
         text-decoration: none;
         text-underline-offset: 6px;
@@ -171,8 +172,8 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        min-height: 50px;
-        padding: 0 26px;
+        min-height: 42px;
+        padding: 0 20px;
         border: 1px solid var(--green);
         border-radius: 999px;
         font: inherit;
@@ -208,27 +209,83 @@
         flex: 0 0 auto;
       }
 
-      .language-control svg {
-        position: absolute;
-        left: 17px;
-        width: 18px;
-        pointer-events: none;
-      }
-
-      .language-select {
-        position: relative;
-        z-index: 2;
-        width: auto;
-        max-width: 190px;
-        min-height: 50px;
-        padding: 0 38px 0 46px;
+      .lang-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 42px;
+        padding: 0 14px 0 12px;
         border: 1px solid var(--line);
         border-radius: 999px;
         background: rgba(255, 248, 238, 0.64);
         color: var(--ink);
         font: inherit;
         font-weight: 600;
+        font-size: 1rem;
         cursor: pointer;
+        white-space: nowrap;
+        transition: border-color 160ms ease, background 160ms ease;
+      }
+
+      .lang-btn:hover {
+        border-color: var(--green);
+        background: rgba(255, 248, 238, 0.9);
+      }
+
+      .lang-btn svg.globe-icon {
+        width: 18px;
+        flex-shrink: 0;
+      }
+
+      .lang-btn svg.chevron {
+        width: 14px;
+        flex-shrink: 0;
+        transition: transform 200ms ease;
+      }
+
+      .language-control.open .lang-btn svg.chevron {
+        transform: rotate(180deg);
+      }
+
+      .lang-dropdown {
+        display: none;
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 0;
+        min-width: 160px;
+        background: var(--paper-light);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        z-index: 100;
+      }
+
+      .language-control.open .lang-dropdown {
+        display: block;
+      }
+
+      .lang-dropdown button {
+        display: block;
+        width: 100%;
+        padding: 11px 18px;
+        background: none;
+        border: none;
+        text-align: left;
+        font: inherit;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--ink);
+        cursor: pointer;
+        transition: background 120ms ease;
+      }
+
+      .lang-dropdown button:hover {
+        background: rgba(89, 109, 73, 0.1);
+      }
+
+      .lang-dropdown button.active {
+        color: var(--green-dark);
       }
 
       .menu-toggle,
@@ -527,41 +584,49 @@
 
         .mobile-menu {
           position: absolute;
-          top: calc(100% - 8px);
-          right: clamp(20px, 5vw, 76px);
+          top: 100%;
+          left: 0;
+          right: 0;
           z-index: 30;
-          width: min(280px, calc(100vw - 40px));
-          padding: 16px;
-          border: 1px solid var(--line);
-          border-radius: 20px;
-          background: rgba(255, 248, 238, 0.97);
-          box-shadow: var(--shadow);
+          padding: 12px 28px 20px;
+          border-top: 1px solid var(--line);
+          background: var(--paper);
+          box-shadow: 0 8px 24px rgba(63, 45, 28, 0.1);
         }
 
         .mobile-menu.is-open {
           display: grid;
-          gap: 8px;
+          gap: 4px;
         }
 
         .mobile-menu a {
-          padding: 10px 12px;
+          padding: 12px 4px;
           border-radius: 10px;
+          font-size: 1.1rem;
           font-weight: 600;
           text-decoration: none;
         }
 
         .mobile-menu a:hover,
         .mobile-menu a:focus-visible {
-          background: rgba(89, 109, 73, 0.1);
+          color: var(--green-dark);
         }
 
         .mobile-menu .language-control {
-          margin-top: 6px;
+          margin-top: 10px;
         }
 
         .mobile-menu .language-select {
           width: 100%;
           min-height: 46px;
+        }
+
+        .mobile-menu .lang-dropdown {
+          top: calc(100% + 6px);
+          left: 0;
+          right: auto;
+          min-width: 180px;
+          z-index: 200;
         }
 
         .hero-title {
@@ -577,6 +642,7 @@
           min-height: 104px;
           gap: 14px;
           padding: 20px 28px;
+          position: relative;
         }
 
         .brand {
@@ -653,41 +719,49 @@
 
         .mobile-menu {
           position: absolute;
-          top: calc(100% - 8px);
-          right: 20px;
+          top: 100%;
+          left: 0;
+          right: 0;
           z-index: 30;
-          width: min(280px, calc(100vw - 40px));
-          padding: 16px;
-          border: 1px solid var(--line);
-          border-radius: 20px;
-          background: rgba(255, 248, 238, 0.97);
-          box-shadow: var(--shadow);
+          padding: 12px 28px 20px;
+          border-top: 1px solid var(--line);
+          border-radius: 0;
+          background: var(--paper);
+          box-shadow: 0 8px 24px rgba(63, 45, 28, 0.1);
         }
 
         .mobile-menu.is-open {
           display: grid;
-          gap: 8px;
+          gap: 4px;
         }
 
         .mobile-menu a {
-          padding: 10px 12px;
-          border-radius: 10px;
+          padding: 12px 4px;
+          font-size: 1.1rem;
           font-weight: 600;
           text-decoration: none;
         }
 
         .mobile-menu a:hover,
         .mobile-menu a:focus-visible {
-          background: rgba(89, 109, 73, 0.1);
+          color: var(--green-dark);
         }
 
         .mobile-menu .language-control {
-          margin-top: 6px;
+          margin-top: 10px;
         }
 
         .mobile-menu .language-select {
           width: 100%;
           min-height: 46px;
+        }
+
+        .mobile-menu .lang-dropdown {
+          top: calc(100% + 6px);
+          left: 0;
+          right: auto;
+          min-width: 180px;
+          z-index: 200;
         }
 
         .hero {
@@ -885,21 +959,27 @@
         <a class="button button-primary" href="form.html" data-i18n="openForm">
           User Feedback
         </a>
-        <label class="language-control">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="12" cy="12" r="9" />
-            <path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" />
-          </svg>
-          <select class="language-select" aria-label="Language">
-            <option value="en">English</option>
-            <option value="ja">&#26085;&#26412;&#35486;</option>
-            <option value="zh">&#20013;&#25991;</option>
-            <option value="vi">Ti&#7871;ng Vi&#7879;t</option>
-            <option value="ko">&#54620;&#44397;&#50612;</option>
-            <option value="es">Espa&#241;ol</option>
-            <option value="pt">Portugu&#234;s</option>
-          </select>
-        </label>
+        <div class="language-control" id="lang-control-desktop">
+          <button class="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
+            <svg class="globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" />
+            </svg>
+            <span class="lang-label">English</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+          <div class="lang-dropdown" role="listbox">
+            <button data-lang="en" class="active">English</button>
+            <button data-lang="ja">日本語</button>
+            <button data-lang="zh">中文</button>
+            <button data-lang="vi">Tiếng Việt</button>
+            <button data-lang="ko">한국어</button>
+            <button data-lang="es">Español</button>
+            <button data-lang="pt">Português</button>
+          </div>
+        </div>
         <button
           class="menu-toggle"
           type="button"
@@ -915,21 +995,27 @@
         <a href="#explore" data-i18n="navExplore">Explore</a>
         <a href="sources.html" data-i18n="navResources">Resources</a>
         <a href="about.html" data-i18n="navAbout">About</a>
-        <label class="language-control">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="12" cy="12" r="9" />
-            <path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" />
-          </svg>
-          <select class="language-select" aria-label="Language">
-            <option value="en">English</option>
-            <option value="ja">&#26085;&#26412;&#35486;</option>
-            <option value="zh">&#20013;&#25991;</option>
-            <option value="vi">Ti&#7871;ng Vi&#7879;t</option>
-            <option value="ko">&#54620;&#44397;&#50612;</option>
-            <option value="es">Espa&#241;ol</option>
-            <option value="pt">Portugu&#234;s</option>
-          </select>
-        </label>
+        <div class="language-control" id="lang-control-mobile">
+          <button class="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
+            <svg class="globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" />
+            </svg>
+            <span class="lang-label">English</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+          <div class="lang-dropdown" role="listbox">
+            <button data-lang="en" class="active">English</button>
+            <button data-lang="ja">日本語</button>
+            <button data-lang="zh">中文</button>
+            <button data-lang="vi">Tiếng Việt</button>
+            <button data-lang="ko">한국어</button>
+            <button data-lang="es">Español</button>
+            <button data-lang="pt">Português</button>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -1133,14 +1219,25 @@
         }
       };
 
+      const langNames = {
+        en: "English", ja: "日本語", zh: "中文",
+        vi: "Tiếng Việt", ko: "한국어", es: "Español", pt: "Português"
+      };
+
       function setLanguage(requestedLanguage, savePreference = true) {
         const language = translations[requestedLanguage] ? requestedLanguage : "en";
         const copy = translations[language];
 
         document.documentElement.lang = language;
         document.documentElement.dataset.lang = language;
-        document.querySelectorAll(".language-select").forEach((selector) => {
-          selector.value = language;
+
+        // Update all custom dropdown labels and active states
+        document.querySelectorAll(".language-control").forEach((control) => {
+          const label = control.querySelector(".lang-label");
+          if (label) label.textContent = langNames[language];
+          control.querySelectorAll(".lang-dropdown button").forEach((btn) => {
+            btn.classList.toggle("active", btn.dataset.lang === language);
+          });
         });
 
         document.querySelectorAll("[data-i18n]").forEach((element) => {
@@ -1157,13 +1254,38 @@
         }
       }
 
-      document.querySelectorAll(".language-select").forEach((selector) => {
-        const handleLanguageChange = (event) => {
-          setLanguage(event.target.value);
-        };
+      // Custom dropdown toggle
+      document.querySelectorAll(".language-control").forEach((control) => {
+        const btn = control.querySelector(".lang-btn");
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const isOpen = control.classList.contains("open");
+          // Close all others first
+          document.querySelectorAll(".language-control.open").forEach(c => {
+            c.classList.remove("open");
+            c.querySelector(".lang-btn").setAttribute("aria-expanded", "false");
+          });
+          if (!isOpen) {
+            control.classList.add("open");
+            btn.setAttribute("aria-expanded", "true");
+          }
+        });
 
-        selector.addEventListener("input", handleLanguageChange);
-        selector.addEventListener("change", handleLanguageChange);
+        control.querySelectorAll(".lang-dropdown button").forEach((option) => {
+          option.addEventListener("click", () => {
+            setLanguage(option.dataset.lang);
+            control.classList.remove("open");
+            btn.setAttribute("aria-expanded", "false");
+          });
+        });
+      });
+
+      // Close dropdowns on outside click
+      document.addEventListener("click", () => {
+        document.querySelectorAll(".language-control.open").forEach(c => {
+          c.classList.remove("open");
+          c.querySelector(".lang-btn").setAttribute("aria-expanded", "false");
+        });
       });
 
       const menuToggle = document.querySelector(".menu-toggle");
