@@ -126,6 +126,8 @@
         display: flex;
         align-items: center;
         gap: 12px;
+        position: relative;
+        z-index: 25;
       }
 
       .button {
@@ -166,6 +168,7 @@
         position: relative;
         display: flex;
         align-items: center;
+        flex: 0 0 auto;
       }
 
       .language-control svg {
@@ -176,6 +179,10 @@
       }
 
       .language-select {
+        position: relative;
+        z-index: 2;
+        width: auto;
+        max-width: 190px;
         min-height: 50px;
         padding: 0 38px 0 46px;
         border: 1px solid var(--line);
@@ -194,14 +201,14 @@
       }
 
       .hero {
-        --hero-image-width: clamp(390px, 47vw, 690px);
-        --hero-image-height: clamp(430px, 66vh, 720px);
-        --hero-image-buffer: 34px;
+        --hero-image-width: clamp(360px, 44vw, 640px);
+        --hero-image-height: clamp(390px, 58vh, 650px);
+        --hero-image-buffer: 28px;
         position: relative;
         width: min(100%, 1500px);
-        min-height: calc(100vh - 88px);
+        min-height: auto;
         margin: 0 auto;
-        padding: 38px clamp(24px, 5vw, 76px) 42px;
+        padding: clamp(26px, 4vw, 48px) clamp(24px, 5vw, 76px) clamp(40px, 6vw, 74px);
         overflow: hidden;
         background: var(--cream);
       }
@@ -216,7 +223,7 @@
         min-width: 0;
         width: 100%;
         max-width: none;
-        padding: clamp(70px, 8vh, 105px) 0 170px;
+        padding: clamp(42px, 6vh, 76px) 0 clamp(24px, 4vh, 42px);
       }
 
       .hero-copy::before {
@@ -224,13 +231,19 @@
         float: right;
         width: var(--hero-image-width);
         height: var(--hero-image-height);
-        margin: 4px 0 34px clamp(32px, 5vw, 78px);
+        margin: 0 0 22px clamp(28px, 4vw, 64px);
         background-image: url("assets/transparent_solo_landscape_cleaned.png");
         background-position: center;
         background-repeat: no-repeat;
         background-size: contain;
         shape-outside: ellipse(50% 45% at 50% 50%);
         shape-margin: var(--hero-image-buffer);
+      }
+
+      .hero-copy::after {
+        content: "";
+        display: block;
+        clear: both;
       }
 
       .hero-title {
@@ -644,7 +657,7 @@
 
         .hero {
           min-height: auto;
-          padding: 74px 0 42px;
+          padding: clamp(36px, 8vw, 58px) 0 28px;
           overflow: hidden;
           background: none;
         }
@@ -660,7 +673,7 @@
         .hero-copy {
           width: 100%;
           max-width: none;
-          padding: 0 38px;
+          padding: 0 clamp(28px, 6vw, 38px);
         }
 
         .hero-title {
@@ -688,7 +701,7 @@
         .hero-actions {
           flex-wrap: nowrap;
           gap: 14px;
-          margin-top: 30px;
+          margin-top: 24px;
         }
 
         .hero-actions .button {
@@ -701,7 +714,7 @@
         .store-badges {
           flex-wrap: nowrap;
           gap: 10px;
-          margin-top: 16px;
+          margin-top: 14px;
         }
 
         .store-badge {
@@ -727,8 +740,8 @@
         .mobile-art {
           display: block;
           width: 100%;
-          height: clamp(520px, 150vw, 690px);
-          margin: 12px 0 -28px;
+          height: clamp(330px, 96vw, 520px);
+          margin: 4px 0 -8px;
           background-image: url("assets/transparent_solo_landscape_cleaned.png");
           background-position: center;
           background-repeat: no-repeat;
@@ -789,7 +802,7 @@
         }
 
         .hero {
-          padding-top: 50px;
+          padding-top: 30px;
         }
 
         .hero-copy {
@@ -806,9 +819,9 @@
         }
 
         .mobile-art {
-          height: clamp(500px, 156vw, 640px);
-          margin-top: 8px;
-          background-position: 80% center;
+          height: clamp(300px, 98vw, 430px);
+          margin-top: 0;
+          background-position: center;
         }
 
       }
@@ -835,7 +848,7 @@
 
       <div class="header-actions">
         <a class="button button-primary" href="form.html" data-i18n="openForm">
-          Open form
+          User Feedback
         </a>
         <label class="language-control">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -844,12 +857,12 @@
           </svg>
           <select class="language-select" aria-label="Language">
             <option value="en">English</option>
-            <option value="ja">日本語</option>
-            <option value="zh">中文</option>
-            <option value="vi">Tiếng Việt</option>
-            <option value="ko">한국어</option>
-            <option value="es">Español</option>
-            <option value="pt">Português</option>
+            <option value="ja">&#26085;&#26412;&#35486;</option>
+            <option value="zh">&#20013;&#25991;</option>
+            <option value="vi">Ti&#7871;ng Vi&#7879;t</option>
+            <option value="ko">&#54620;&#44397;&#50612;</option>
+            <option value="es">Espa&#241;ol</option>
+            <option value="pt">Portugu&#234;s</option>
           </select>
         </label>
         <button
@@ -874,12 +887,12 @@
           </svg>
           <select class="language-select" aria-label="Language">
             <option value="en">English</option>
-            <option value="ja">Japanese</option>
-            <option value="zh">Chinese</option>
-            <option value="vi">Vietnamese</option>
-            <option value="ko">Korean</option>
-            <option value="es">Spanish</option>
-            <option value="pt">Portuguese</option>
+            <option value="ja">&#26085;&#26412;&#35486;</option>
+            <option value="zh">&#20013;&#25991;</option>
+            <option value="vi">Ti&#7871;ng Vi&#7879;t</option>
+            <option value="ko">&#54620;&#44397;&#50612;</option>
+            <option value="es">Espa&#241;ol</option>
+            <option value="pt">Portugu&#234;s</option>
           </select>
         </label>
       </div>
@@ -899,7 +912,7 @@
           </p>
           <div class="hero-actions">
             <a class="button button-primary" href="form.html" data-i18n="openForm">
-              Open form
+              User Feedback
             </a>
             <a class="button button-secondary" href="about.html" data-i18n="learnMore">
               Learn more
@@ -989,7 +1002,7 @@
           navExplore: "Explore",
           navResources: "Resources",
           navAbout: "About",
-          openForm: "Open form",
+          openForm: "User Feedback",
           learnMore: "Learn more",
           headline: "Information you can trust.",
           accent: "Guidance you can use.",
@@ -1003,7 +1016,7 @@
           navExplore: "探す",
           navResources: "資料",
           navAbout: "概要",
-          openForm: "フォームを開く",
+          openForm: "フィードバック",
           learnMore: "詳しく見る",
           headline: "信頼できる情報。",
           accent: "役立つガイダンス。",
@@ -1017,7 +1030,7 @@
           navExplore: "探索",
           navResources: "资源",
           navAbout: "关于",
-          openForm: "打开表单",
+          openForm: "用户反馈",
           learnMore: "了解更多",
           headline: "值得信赖的信息。",
           accent: "真正实用的指引。",
@@ -1031,7 +1044,7 @@
           navExplore: "Khám phá",
           navResources: "Tài liệu",
           navAbout: "Giới thiệu",
-          openForm: "Mở biểu mẫu",
+          openForm: "Phản hồi",
           learnMore: "Tìm hiểu thêm",
           headline: "Thông tin bạn có thể tin cậy.",
           accent: "Hướng dẫn bạn có thể sử dụng.",
@@ -1045,7 +1058,7 @@
           navExplore: "탐색",
           navResources: "자료",
           navAbout: "소개",
-          openForm: "양식 열기",
+          openForm: "사용자 피드백",
           learnMore: "자세히 보기",
           headline: "믿을 수 있는 정보.",
           accent: "실제로 도움이 되는 안내.",
@@ -1059,7 +1072,7 @@
           navExplore: "Explorar",
           navResources: "Recursos",
           navAbout: "Acerca de",
-          openForm: "Abrir formulario",
+          openForm: "Comentarios",
           learnMore: "Más información",
           headline: "Información en la que puedes confiar.",
           accent: "Orientación que puedes utilizar.",
@@ -1073,7 +1086,7 @@
           navExplore: "Explorar",
           navResources: "Recursos",
           navAbout: "Sobre",
-          openForm: "Abrir formulário",
+          openForm: "Feedback",
           learnMore: "Saiba mais",
           headline: "Informação em que você pode confiar.",
           accent: "Orientação que você pode usar.",
@@ -1110,9 +1123,12 @@
       }
 
       document.querySelectorAll(".language-select").forEach((selector) => {
-        selector.addEventListener("change", (event) => {
+        const handleLanguageChange = (event) => {
           setLanguage(event.target.value);
-        });
+        };
+
+        selector.addEventListener("input", handleLanguageChange);
+        selector.addEventListener("change", handleLanguageChange);
       });
 
       const menuToggle = document.querySelector(".menu-toggle");
