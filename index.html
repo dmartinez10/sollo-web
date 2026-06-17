@@ -126,6 +126,8 @@
         display: flex;
         align-items: center;
         gap: 12px;
+        position: relative;
+        z-index: 25;
       }
 
       .button {
@@ -166,6 +168,7 @@
         position: relative;
         display: flex;
         align-items: center;
+        flex: 0 0 auto;
       }
 
       .language-control svg {
@@ -176,6 +179,10 @@
       }
 
       .language-select {
+        position: relative;
+        z-index: 2;
+        width: auto;
+        max-width: 190px;
         min-height: 50px;
         padding: 0 38px 0 46px;
         border: 1px solid var(--line);
@@ -194,14 +201,14 @@
       }
 
       .hero {
-        --hero-image-width: clamp(390px, 47vw, 690px);
-        --hero-image-height: clamp(430px, 66vh, 720px);
-        --hero-image-buffer: 34px;
+        --hero-image-width: clamp(360px, 44vw, 640px);
+        --hero-image-height: clamp(390px, 58vh, 650px);
+        --hero-image-buffer: 28px;
         position: relative;
         width: min(100%, 1500px);
-        min-height: calc(100vh - 88px);
+        min-height: auto;
         margin: 0 auto;
-        padding: 38px clamp(24px, 5vw, 76px) 42px;
+        padding: clamp(26px, 4vw, 48px) clamp(24px, 5vw, 76px) clamp(40px, 6vw, 74px);
         overflow: hidden;
         background: var(--cream);
       }
@@ -216,7 +223,7 @@
         min-width: 0;
         width: 100%;
         max-width: none;
-        padding: clamp(70px, 8vh, 105px) 0 170px;
+        padding: clamp(42px, 6vh, 76px) 0 clamp(24px, 4vh, 42px);
       }
 
       .hero-copy::before {
@@ -224,13 +231,19 @@
         float: right;
         width: var(--hero-image-width);
         height: var(--hero-image-height);
-        margin: 4px 0 34px clamp(32px, 5vw, 78px);
+        margin: 0 0 22px clamp(28px, 4vw, 64px);
         background-image: url("assets/transparent_solo_landscape_cleaned.png");
         background-position: center;
         background-repeat: no-repeat;
         background-size: contain;
         shape-outside: ellipse(50% 45% at 50% 50%);
         shape-margin: var(--hero-image-buffer);
+      }
+
+      .hero-copy::after {
+        content: "";
+        display: block;
+        clear: both;
       }
 
       .hero-title {
@@ -361,77 +374,6 @@
         box-shadow: 0 4px 12px rgba(23, 35, 29, 0.28);
       }
 
-      .journey {
-        position: absolute;
-        z-index: 3;
-        top: 33%;
-        right: clamp(22px, 3vw, 54px);
-        display: grid;
-        gap: 4px;
-        color: var(--ink);
-        font-size: 0.76rem;
-        font-weight: 800;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-      }
-
-      .journey-step {
-        display: grid;
-        grid-template-columns: 1fr 14px;
-        align-items: center;
-        gap: 12px;
-      }
-
-      .journey-step::after {
-        content: "";
-        width: 7px;
-        height: 7px;
-        border: 1px solid var(--rust);
-        border-radius: 50%;
-        background: var(--paper);
-      }
-
-      .journey-line {
-        justify-self: end;
-        width: 1px;
-        height: 28px;
-        margin-right: 3px;
-        background: repeating-linear-gradient(
-          to bottom,
-          var(--rust) 0 3px,
-          transparent 3px 6px
-        );
-      }
-
-      .benefits {
-        position: absolute;
-        z-index: 4;
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        left: clamp(24px, 5vw, 76px);
-        bottom: 42px;
-        gap: 22px;
-        width: min(100%, 760px);
-        margin: 0;
-      }
-
-      .benefit {
-        display: grid;
-        grid-template-columns: 50px 1fr;
-        gap: 14px;
-        align-items: start;
-        color: inherit;
-        text-decoration: none;
-        transition: color 160ms ease, transform 160ms ease;
-      }
-
-      .benefit[href]:hover,
-      .benefit[href]:focus-visible {
-        color: var(--green-dark);
-        transform: translateY(-2px);
-      }
-
-      .benefit-icon,
       .footer-icon {
         display: grid;
         place-items: center;
@@ -442,23 +384,9 @@
         color: #77603e;
       }
 
-      .benefit-icon svg,
       .footer-icon svg {
         width: 25px;
         height: 25px;
-      }
-
-      .benefit strong {
-        display: block;
-        margin: 3px 0 4px;
-        font-size: 0.9rem;
-      }
-
-      .benefit p {
-        margin: 0;
-        color: var(--muted);
-        font-size: 0.78rem;
-        line-height: 1.45;
       }
 
       .details {
@@ -604,9 +532,6 @@
           font-size: clamp(3rem, 5.4vw, 4.5rem);
         }
 
-        .journey {
-          display: none;
-        }
       }
 
       @media (max-width: 760px) {
@@ -732,7 +657,7 @@
 
         .hero {
           min-height: auto;
-          padding: 74px 0 42px;
+          padding: clamp(36px, 8vw, 58px) 0 28px;
           overflow: hidden;
           background: none;
         }
@@ -748,7 +673,7 @@
         .hero-copy {
           width: 100%;
           max-width: none;
-          padding: 0 38px;
+          padding: 0 clamp(28px, 6vw, 38px);
         }
 
         .hero-title {
@@ -776,7 +701,7 @@
         .hero-actions {
           flex-wrap: nowrap;
           gap: 14px;
-          margin-top: 30px;
+          margin-top: 24px;
         }
 
         .hero-actions .button {
@@ -789,7 +714,7 @@
         .store-badges {
           flex-wrap: nowrap;
           gap: 10px;
-          margin-top: 16px;
+          margin-top: 14px;
         }
 
         .store-badge {
@@ -815,66 +740,12 @@
         .mobile-art {
           display: block;
           width: 100%;
-          height: clamp(520px, 150vw, 690px);
-          margin: 12px 0 -28px;
+          height: clamp(330px, 96vw, 520px);
+          margin: 4px 0 -8px;
           background-image: url("assets/transparent_solo_landscape_cleaned.png");
           background-position: center;
           background-repeat: no-repeat;
           background-size: contain;
-        }
-
-        .benefits {
-          position: relative;
-          left: auto;
-          bottom: auto;
-          grid-template-columns: 1fr;
-          gap: 0;
-          width: auto;
-          max-width: none;
-          margin: 0 38px;
-          padding: 0;
-          border: 0;
-          border-radius: 0;
-          background: transparent;
-          backdrop-filter: none;
-        }
-
-        .benefit {
-          position: relative;
-          grid-template-columns: 58px minmax(0, 1fr);
-          gap: 16px;
-          min-height: 96px;
-          padding: 18px 34px 18px 0;
-          border-bottom: 1px solid var(--line);
-          align-items: center;
-        }
-
-        .benefit:last-child {
-          border-bottom: 0;
-        }
-
-        .benefit::after {
-          content: "";
-          position: absolute;
-          right: 4px;
-          width: 11px;
-          height: 11px;
-          border-top: 2px solid var(--green-dark);
-          border-right: 2px solid var(--green-dark);
-          transform: rotate(45deg);
-        }
-
-        .benefit-icon {
-          width: 58px;
-          height: 58px;
-        }
-
-        .benefit strong {
-          font-size: 1rem;
-        }
-
-        .benefit p {
-          font-size: 0.9rem;
         }
 
         .details-inner {
@@ -931,7 +802,7 @@
         }
 
         .hero {
-          padding-top: 50px;
+          padding-top: 30px;
         }
 
         .hero-copy {
@@ -948,14 +819,11 @@
         }
 
         .mobile-art {
-          height: clamp(500px, 156vw, 640px);
-          margin-top: 8px;
-          background-position: 80% center;
+          height: clamp(300px, 98vw, 430px);
+          margin-top: 0;
+          background-position: center;
         }
 
-        .benefits {
-          margin: 0 30px;
-        }
       }
     </style>
   </head>
@@ -974,14 +842,13 @@
 
       <nav class="main-nav" aria-label="Primary navigation">
         <a href="#explore" data-i18n="navExplore">Explore</a>
-        <a href="#discover" data-i18n="navDiscover">Discover</a>
-        <a href="#resources" data-i18n="navResources">Resources</a>
+        <a href="sources.html" data-i18n="navResources">Resources</a>
         <a href="about.html" data-i18n="navAbout">About</a>
       </nav>
 
       <div class="header-actions">
         <a class="button button-primary" href="form.html" data-i18n="openForm">
-          Open form
+          User Feedback
         </a>
         <label class="language-control">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -990,12 +857,12 @@
           </svg>
           <select class="language-select" aria-label="Language">
             <option value="en">English</option>
-            <option value="ja">日本語</option>
-            <option value="zh">中文</option>
-            <option value="vi">Tiếng Việt</option>
-            <option value="ko">한국어</option>
-            <option value="es">Español</option>
-            <option value="pt">Português</option>
+            <option value="ja">&#26085;&#26412;&#35486;</option>
+            <option value="zh">&#20013;&#25991;</option>
+            <option value="vi">Ti&#7871;ng Vi&#7879;t</option>
+            <option value="ko">&#54620;&#44397;&#50612;</option>
+            <option value="es">Espa&#241;ol</option>
+            <option value="pt">Portugu&#234;s</option>
           </select>
         </label>
         <button
@@ -1011,8 +878,7 @@
 
       <div class="mobile-menu" id="mobile-menu">
         <a href="#explore" data-i18n="navExplore">Explore</a>
-        <a href="#discover" data-i18n="navDiscover">Discover</a>
-        <a href="#resources" data-i18n="navResources">Resources</a>
+        <a href="sources.html" data-i18n="navResources">Resources</a>
         <a href="about.html" data-i18n="navAbout">About</a>
         <label class="language-control">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -1021,12 +887,12 @@
           </svg>
           <select class="language-select" aria-label="Language">
             <option value="en">English</option>
-            <option value="ja">Japanese</option>
-            <option value="zh">Chinese</option>
-            <option value="vi">Vietnamese</option>
-            <option value="ko">Korean</option>
-            <option value="es">Spanish</option>
-            <option value="pt">Portuguese</option>
+            <option value="ja">&#26085;&#26412;&#35486;</option>
+            <option value="zh">&#20013;&#25991;</option>
+            <option value="vi">Ti&#7871;ng Vi&#7879;t</option>
+            <option value="ko">&#54620;&#44397;&#50612;</option>
+            <option value="es">Espa&#241;ol</option>
+            <option value="pt">Portugu&#234;s</option>
           </select>
         </label>
       </div>
@@ -1046,7 +912,7 @@
           </p>
           <div class="hero-actions">
             <a class="button button-primary" href="form.html" data-i18n="openForm">
-              Open form
+              User Feedback
             </a>
             <a class="button button-secondary" href="about.html" data-i18n="learnMore">
               Learn more
@@ -1094,56 +960,6 @@
 
         <div class="mobile-art" aria-hidden="true"></div>
 
-        <div class="benefits" id="discover">
-          <a class="benefit" href="sources.html">
-            <span class="benefit-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                <path d="M12 3 5 6v5c0 4.5 2.7 7.8 7 10 4.3-2.2 7-5.5 7-10V6l-7-3Z" />
-                <path d="m9 12 2 2 4-5" />
-              </svg>
-            </span>
-            <div>
-              <strong data-i18n="benefitOfficialTitle">Official sources</strong>
-              <p data-i18n="benefitOfficialText">Direct from government sites</p>
-            </div>
-          </a>
-
-          <article class="benefit">
-            <span class="benefit-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" />
-                <path d="m15.5 8.5-2.2 5-5 2.2 2.2-5 5-2.2Z" />
-              </svg>
-            </span>
-            <div>
-              <strong data-i18n="benefitClearTitle">Easy to understand</strong>
-              <p data-i18n="benefitClearText">Clear explanations in plain language</p>
-            </div>
-          </article>
-
-          <article class="benefit">
-            <span class="benefit-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                <path d="M12 20s-7-3.7-7-9.2C5 7.9 8.5 6.6 12 10c3.5-3.4 7-2.1 7 .8C19 16.3 12 20 12 20Z" />
-                <path d="M3 19h5l2-2h4l2 2h5" />
-              </svg>
-            </span>
-            <div>
-              <strong data-i18n="benefitPersonalTitle">Made for you</strong>
-              <p data-i18n="benefitPersonalText">Information that fits your situation</p>
-            </div>
-          </article>
-        </div>
-
-        <div class="journey" aria-hidden="true">
-          <span class="journey-step" data-i18n="stepExplore">Explore</span>
-          <span class="journey-line"></span>
-          <span class="journey-step" data-i18n="stepDiscover">Discover</span>
-          <span class="journey-line"></span>
-          <span class="journey-step" data-i18n="stepUnderstand">Understand</span>
-          <span class="journey-line"></span>
-          <span class="journey-step" data-i18n="stepDecide">Decide</span>
-        </div>
       </section>
     </main>
 
@@ -1184,175 +1000,98 @@
       const translations = {
         en: {
           navExplore: "Explore",
-          navDiscover: "Discover",
           navResources: "Resources",
           navAbout: "About",
-          openForm: "Open form",
+          openForm: "User Feedback",
           learnMore: "Learn more",
           headline: "Information you can trust.",
           accent: "Guidance you can use.",
           description:
             "Sollo pulls directly from official government sources so you can see what is available and whether it applies to you.",
-          benefitOfficialTitle: "Official sources",
-          benefitOfficialText: "Direct from government sites",
-          benefitClearTitle: "Easy to understand",
-          benefitClearText: "Clear explanations in plain language",
-          benefitPersonalTitle: "Made for you",
-          benefitPersonalText: "Information that fits your situation",
-          stepExplore: "Explore",
-          stepDiscover: "Discover",
-          stepUnderstand: "Understand",
-          stepDecide: "Decide",
           detailTerms: "Terms and conditions",
           detailPrivacy: "Privacy policy",
           detailContact: "Contact us"
         },
         ja: {
           navExplore: "探す",
-          navDiscover: "見つける",
           navResources: "資料",
           navAbout: "概要",
-          openForm: "フォームを開く",
+          openForm: "フィードバック",
           learnMore: "詳しく見る",
           headline: "信頼できる情報。",
           accent: "役立つガイダンス。",
           description:
             "Solloは公式の行政情報をもとに、利用できる支援とあなたが対象になるかを分かりやすく案内します。",
-          benefitOfficialTitle: "公式情報",
-          benefitOfficialText: "政府サイトから直接取得",
-          benefitClearTitle: "分かりやすい",
-          benefitClearText: "やさしい言葉で明確に説明",
-          benefitPersonalTitle: "あなたのために",
-          benefitPersonalText: "状況に合った情報",
-          stepExplore: "探す",
-          stepDiscover: "見つける",
-          stepUnderstand: "理解する",
-          stepDecide: "決める",
           detailTerms: "利用規約",
           detailPrivacy: "プライバシーポリシー",
           detailContact: "お問い合わせ"
         },
         zh: {
           navExplore: "探索",
-          navDiscover: "发现",
           navResources: "资源",
           navAbout: "关于",
-          openForm: "打开表单",
+          openForm: "用户反馈",
           learnMore: "了解更多",
           headline: "值得信赖的信息。",
           accent: "真正实用的指引。",
           description:
             "Sollo直接整理日本政府官方信息，帮助您了解有哪些支援，以及这些支援是否适用于您。",
-          benefitOfficialTitle: "官方来源",
-          benefitOfficialText: "直接来自政府网站",
-          benefitClearTitle: "简单易懂",
-          benefitClearText: "使用清晰易懂的语言",
-          benefitPersonalTitle: "为您而设",
-          benefitPersonalText: "符合您情况的信息",
-          stepExplore: "探索",
-          stepDiscover: "发现",
-          stepUnderstand: "理解",
-          stepDecide: "决定",
           detailTerms: "条款和条件",
           detailPrivacy: "隐私政策",
           detailContact: "联系我们"
         },
         vi: {
           navExplore: "Khám phá",
-          navDiscover: "Tìm hiểu",
           navResources: "Tài liệu",
           navAbout: "Giới thiệu",
-          openForm: "Mở biểu mẫu",
+          openForm: "Phản hồi",
           learnMore: "Tìm hiểu thêm",
           headline: "Thông tin bạn có thể tin cậy.",
           accent: "Hướng dẫn bạn có thể sử dụng.",
           description:
             "Sollo lấy thông tin trực tiếp từ các nguồn chính thức của chính phủ để bạn biết hỗ trợ nào hiện có và có phù hợp với mình hay không.",
-          benefitOfficialTitle: "Nguồn chính thức",
-          benefitOfficialText: "Trực tiếp từ trang chính phủ",
-          benefitClearTitle: "Dễ hiểu",
-          benefitClearText: "Giải thích rõ ràng, đơn giản",
-          benefitPersonalTitle: "Dành cho bạn",
-          benefitPersonalText: "Thông tin phù hợp với hoàn cảnh",
-          stepExplore: "Khám phá",
-          stepDiscover: "Tìm hiểu",
-          stepUnderstand: "Hiểu",
-          stepDecide: "Quyết định",
           detailTerms: "Điều khoản và điều kiện",
           detailPrivacy: "Chính sách quyền riêng tư",
           detailContact: "Liên hệ"
         },
         ko: {
           navExplore: "탐색",
-          navDiscover: "발견",
           navResources: "자료",
           navAbout: "소개",
-          openForm: "양식 열기",
+          openForm: "사용자 피드백",
           learnMore: "자세히 보기",
           headline: "믿을 수 있는 정보.",
           accent: "실제로 도움이 되는 안내.",
           description:
             "Sollo는 일본 정부의 공식 출처에서 정보를 직접 가져와 어떤 지원이 있고 본인에게 해당되는지 알려드립니다.",
-          benefitOfficialTitle: "공식 출처",
-          benefitOfficialText: "정부 사이트에서 직접 제공",
-          benefitClearTitle: "이해하기 쉬움",
-          benefitClearText: "쉬운 말로 명확하게 설명",
-          benefitPersonalTitle: "당신을 위해",
-          benefitPersonalText: "상황에 맞는 정보",
-          stepExplore: "탐색",
-          stepDiscover: "발견",
-          stepUnderstand: "이해",
-          stepDecide: "결정",
           detailTerms: "이용 약관",
           detailPrivacy: "개인정보 처리방침",
           detailContact: "문의하기"
         },
         es: {
           navExplore: "Explorar",
-          navDiscover: "Descubrir",
           navResources: "Recursos",
           navAbout: "Acerca de",
-          openForm: "Abrir formulario",
+          openForm: "Comentarios",
           learnMore: "Más información",
           headline: "Información en la que puedes confiar.",
           accent: "Orientación que puedes utilizar.",
           description:
             "Sollo obtiene información directamente de fuentes oficiales del gobierno para mostrarte qué ayudas existen y si se aplican a tu situación.",
-          benefitOfficialTitle: "Fuentes oficiales",
-          benefitOfficialText: "Directamente de sitios del gobierno",
-          benefitClearTitle: "Fácil de entender",
-          benefitClearText: "Explicaciones claras y sencillas",
-          benefitPersonalTitle: "Hecho para ti",
-          benefitPersonalText: "Información adaptada a tu situación",
-          stepExplore: "Explorar",
-          stepDiscover: "Descubrir",
-          stepUnderstand: "Entender",
-          stepDecide: "Decidir",
           detailTerms: "Términos y condiciones",
           detailPrivacy: "Política de privacidad",
           detailContact: "Contáctanos"
         },
         pt: {
           navExplore: "Explorar",
-          navDiscover: "Descobrir",
           navResources: "Recursos",
           navAbout: "Sobre",
-          openForm: "Abrir formulário",
+          openForm: "Feedback",
           learnMore: "Saiba mais",
           headline: "Informação em que você pode confiar.",
           accent: "Orientação que você pode usar.",
           description:
             "O Sollo busca informações diretamente em fontes oficiais do governo para mostrar quais apoios existem e se eles se aplicam a você.",
-          benefitOfficialTitle: "Fontes oficiais",
-          benefitOfficialText: "Direto de sites do governo",
-          benefitClearTitle: "Fácil de entender",
-          benefitClearText: "Explicações claras e simples",
-          benefitPersonalTitle: "Feito para você",
-          benefitPersonalText: "Informação adequada à sua situação",
-          stepExplore: "Explorar",
-          stepDiscover: "Descobrir",
-          stepUnderstand: "Entender",
-          stepDecide: "Decidir",
           detailTerms: "Termos e condições",
           detailPrivacy: "Política de privacidade",
           detailContact: "Fale conosco"
@@ -1384,9 +1123,12 @@
       }
 
       document.querySelectorAll(".language-select").forEach((selector) => {
-        selector.addEventListener("change", (event) => {
+        const handleLanguageChange = (event) => {
           setLanguage(event.target.value);
-        });
+        };
+
+        selector.addEventListener("input", handleLanguageChange);
+        selector.addEventListener("change", handleLanguageChange);
       });
 
       const menuToggle = document.querySelector(".menu-toggle");
