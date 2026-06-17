@@ -30,7 +30,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Noto+Sans+JP:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,500;0,6..12,600;0,6..12,700;1,6..12,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -44,6 +44,45 @@
         --rust: #ad4d30;
         --line: rgba(73, 63, 48, 0.24);
         --shadow: 0 20px 60px rgba(63, 45, 28, 0.11);
+
+        /* Font stacks */
+        --font-heading: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --font-body: "Nunito Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+        /* Weight tokens */
+        --weight-regular: 400;
+        --weight-medium: 500;
+        --weight-semibold: 600;
+        --weight-bold: 700;
+
+        /* Type scale (~1.25 ratio, base 16px) */
+        --text-display-size: 3.815rem;
+        --text-display-line: 1.08;
+        --text-display-weight: var(--weight-bold);
+
+        --text-h1-size: 3.052rem;
+        --text-h1-line: 1.1;
+        --text-h1-weight: var(--weight-bold);
+
+        --text-h2-size: 2.441rem;
+        --text-h2-line: 1.15;
+        --text-h2-weight: var(--weight-semibold);
+
+        --text-h3-size: 1.953rem;
+        --text-h3-line: 1.2;
+        --text-h3-weight: var(--weight-semibold);
+
+        --text-body-large-size: 1.25rem;
+        --text-body-large-line: 1.6;
+        --text-body-large-weight: var(--weight-regular);
+
+        --text-body-size: 1rem;
+        --text-body-line: 1.6;
+        --text-body-weight: var(--weight-regular);
+
+        --text-small-size: 0.8rem;
+        --text-small-line: 1.5;
+        --text-small-weight: var(--weight-regular);
       }
 
       * {
@@ -61,7 +100,9 @@
           radial-gradient(circle at 18% 8%, rgba(255, 255, 255, 0.45), transparent 32rem),
           var(--paper);
         color: var(--ink);
-        font-family: "Noto Sans JP", sans-serif;
+        font-family: var(--font-body);
+        font-size: var(--text-body-size);
+        line-height: var(--text-body-line);
       }
 
       a {
@@ -69,18 +110,14 @@
       }
 
       .site-header {
-        position: sticky;
-        top: 0;
-        z-index: 20;
         display: grid;
         grid-template-columns: auto 1fr auto;
         align-items: center;
         gap: 36px;
         min-height: 88px;
         padding: 14px clamp(24px, 5vw, 76px);
-        border-bottom: 1px solid transparent;
-        background: rgba(247, 235, 221, 0.88);
-        backdrop-filter: blur(14px);
+        border-bottom: none;
+        background: var(--paper);
       }
 
       .brand {
@@ -97,7 +134,7 @@
       }
 
       .brand-name {
-        font-family: "Fraunces", serif;
+        font-family: var(--font-heading);
         font-size: clamp(1.65rem, 2.6vw, 2.25rem);
         font-weight: 600;
         letter-spacing: -0.04em;
@@ -248,7 +285,7 @@
 
       .hero-title {
         margin: 0;
-        font-family: "Fraunces", serif;
+        font-family: var(--font-heading);
         font-size: clamp(3.1rem, 5.3vw, 5.15rem);
         font-weight: 400;
         letter-spacing: -0.055em;
@@ -407,10 +444,10 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 14px;
-        min-height: 46px;
-        padding: 0 24px;
-        font-family: "Fraunces", serif;
+        gap: 20px;
+        min-height: 64px;
+        padding: 0 34px;
+        font-family: var(--font-heading);
         font-size: 1.15rem;
         color: var(--ink);
         text-decoration: none;
@@ -436,7 +473,6 @@
 
       @media (max-width: 1050px) {
         .site-header {
-          position: sticky;
           grid-template-columns: auto 1fr;
         }
 
@@ -536,7 +572,6 @@
 
       @media (max-width: 760px) {
         .site-header {
-          position: relative;
           display: flex;
           justify-content: space-between;
           min-height: 104px;
@@ -1156,6 +1191,7 @@
       });
 
       setLanguage(document.documentElement.dataset.lang, false);
+
     </script>
   </body>
 </html>
