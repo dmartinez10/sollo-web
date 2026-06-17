@@ -91,11 +91,9 @@
       }
 
       .brand-mark {
-        width: 56px;
-        height: 56px;
-        border-radius: 50%;
+        width: 92px;
+        height: auto;
         object-fit: cover;
-        box-shadow: 0 5px 18px rgba(23, 35, 29, 0.12);
       }
 
       .brand-name {
@@ -196,24 +194,20 @@
       }
 
       .hero {
+        --hero-image-width: clamp(390px, 47vw, 690px);
+        --hero-image-height: clamp(430px, 66vh, 720px);
+        --hero-image-buffer: 34px;
         position: relative;
         width: min(100%, 1500px);
         min-height: calc(100vh - 88px);
         margin: 0 auto;
         padding: 38px clamp(24px, 5vw, 76px) 42px;
         overflow: hidden;
-        background-image:
-          linear-gradient(
-            90deg,
-            rgba(247, 235, 221, 0.98) 0%,
-            rgba(247, 235, 221, 0.86) 27%,
-            rgba(247, 235, 221, 0.12) 52%,
-            rgba(247, 235, 221, 0) 72%
-          ),
-          url("assets/sollomy-hero.png");
-        background-position: center top;
-        background-repeat: no-repeat;
-        background-size: cover;
+        background: var(--cream);
+      }
+
+      .hero::before {
+        content: none;
       }
 
       .hero-copy {
@@ -221,8 +215,22 @@
         z-index: 2;
         min-width: 0;
         width: 100%;
-        max-width: 560px;
+        max-width: none;
         padding: clamp(70px, 8vh, 105px) 0 170px;
+      }
+
+      .hero-copy::before {
+        content: "";
+        float: right;
+        width: var(--hero-image-width);
+        height: var(--hero-image-height);
+        margin: 4px 0 34px clamp(32px, 5vw, 78px);
+        background-image: url("assets/transparent_solo_landscape_cleaned.png");
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: contain;
+        shape-outside: ellipse(50% 45% at 50% 50%);
+        shape-margin: var(--hero-image-buffer);
       }
 
       .hero-title {
@@ -464,16 +472,16 @@
         grid-template-columns: repeat(3, 1fr);
         max-width: 1080px;
         margin: auto;
-        padding: 34px 24px;
+        padding: 18px 24px;
       }
 
       .detail {
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 20px;
-        min-height: 64px;
-        padding: 0 34px;
+        gap: 14px;
+        min-height: 46px;
+        padding: 0 24px;
         font-family: "Fraunces", serif;
         font-size: 1.15rem;
         color: var(--ink);
@@ -618,8 +626,8 @@
         }
 
         .brand-mark {
-          width: 54px;
-          height: 54px;
+          width: 86px;
+          height: auto;
         }
 
         .brand-name {
@@ -729,6 +737,14 @@
           background: none;
         }
 
+        .hero::before {
+          display: none;
+        }
+
+        .hero-copy::before {
+          display: none;
+        }
+
         .hero-copy {
           width: 100%;
           max-width: none;
@@ -801,10 +817,10 @@
           width: 100%;
           height: clamp(520px, 150vw, 690px);
           margin: 12px 0 -28px;
-          background-image: url("assets/sollomy-hero.png");
-          background-position: 80% center;
+          background-image: url("assets/transparent_solo_landscape_cleaned.png");
+          background-position: center;
           background-repeat: no-repeat;
-          background-size: auto 90%;
+          background-size: contain;
         }
 
         .benefits {
@@ -863,12 +879,13 @@
 
         .details-inner {
           grid-template-columns: 1fr;
-          padding: 20px;
+          padding: 10px 20px;
         }
 
         .detail {
           justify-content: flex-start;
-          padding: 16px 24px;
+          min-height: 48px;
+          padding: 10px 20px;
         }
 
         .detail + .detail {
@@ -889,8 +906,8 @@
         }
 
         .brand-mark {
-          width: 42px;
-          height: 42px;
+          width: 72px;
+          height: auto;
         }
 
         .brand-name {
@@ -947,10 +964,10 @@
       <a class="brand" href="#top" aria-label="Sollo home">
         <img
           class="brand-mark"
-          src="assets/sollomy-logo.png"
+          src="assets/sollo-up-logo-transparent-256w-0C1721.png"
           alt=""
-          width="56"
-          height="56"
+          width="92"
+          height="61"
         />
         <span class="brand-name">sollo</span>
       </a>
