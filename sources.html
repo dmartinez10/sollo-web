@@ -470,6 +470,16 @@
         display: block;
       }
 
+      @media (max-width: 600px) {
+        h1 {
+          font-size: clamp(1.35rem, 4.8vw, 1.6rem);
+          font-weight: 700;
+          line-height: 1.35;
+          letter-spacing: 0em;
+          text-align: center;
+        }
+      }
+
       @media (max-width: 760px) {
         .site-header {
           align-items: flex-start;
